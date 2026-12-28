@@ -1,141 +1,148 @@
 {
+  "goals": [
+    {
+      "id": "health",
+      "tag": "SAMPLE",
+      "name": "A health major"
+    },
+    {
+      "id": "computer-science",
+      "tag": "SAMPLE",
+      "name": "A computer science major"
+    },
+    {
+      "id": "not-sure",
+      "tag": "SAMPLE",
+      "name": "Not sure yet"
+    }
+  ],
+  "areas": [
+    {
+      "id": "depth",
+      "name": "Depth in one thing"
+    },
+    {
+      "id": "show",
+      "name": "Something real to show"
+    },
+    {
+      "id": "helping",
+      "name": "Helping others"
+    },
+    {
+      "id": "adult",
+      "name": "An adult to vouch"
+    }
+  ],
+  "classes": [
+    {
+      "id": "computer-science",
+      "tag": "SAMPLE",
+      "name": "a computer science class"
+    }
+  ],
   "experiences": [
     {
       "id": "cared-for-family",
-      "label": "SAMPLE: Took care of a family member",
-      "trackIds": [
-        "care"
+      "tag": "SAMPLE",
+      "label": "Took care of a family member",
+      "areaIds": [
+        "helping"
       ]
     },
     {
       "id": "translated",
-      "label": "SAMPLE: Translated for someone",
-      "trackIds": [
-        "care",
-        "business"
+      "tag": "SAMPLE",
+      "label": "Translated for someone",
+      "areaIds": [
+        "helping"
       ]
     },
     {
       "id": "tutored",
-      "label": "SAMPLE: Helped someone learn something",
-      "trackIds": [
-        "care"
+      "tag": "SAMPLE",
+      "label": "Helped someone learn something",
+      "areaIds": [
+        "helping"
       ]
     },
     {
       "id": "volunteered",
-      "label": "SAMPLE: Volunteered in my community",
-      "trackIds": [
-        "care"
+      "tag": "SAMPLE",
+      "label": "Volunteered in my community",
+      "areaIds": [
+        "helping",
+        "adult"
       ]
     },
     {
       "id": "fixed-device",
-      "label": "SAMPLE: Fixed a phone or computer",
-      "trackIds": [
-        "tech"
+      "tag": "SAMPLE",
+      "label": "Fixed a phone or computer",
+      "areaIds": [
+        "show"
       ]
     },
     {
       "id": "built-something",
-      "label": "SAMPLE: Built a website, app or game",
-      "trackIds": [
-        "tech"
+      "tag": "SAMPLE",
+      "label": "Built a website, app or game",
+      "areaIds": [
+        "show"
       ]
     },
     {
       "id": "made-videos",
-      "label": "SAMPLE: Made videos or designs",
-      "trackIds": [
-        "tech",
-        "business"
+      "tag": "SAMPLE",
+      "label": "Made videos or designs",
+      "areaIds": [
+        "show"
       ]
     },
     {
       "id": "worked-job",
-      "label": "SAMPLE: Worked a job",
-      "trackIds": [
-        "business"
+      "tag": "SAMPLE",
+      "label": "Worked a job",
+      "areaIds": [
+        "adult"
       ]
     },
     {
       "id": "sold-something",
-      "label": "SAMPLE: Sold something I made or found",
-      "trackIds": [
-        "business"
+      "tag": "SAMPLE",
+      "label": "Sold something I made or found",
+      "areaIds": [
+        "show"
       ]
     },
     {
       "id": "ran-event",
-      "label": "SAMPLE: Helped run a club, team or event",
-      "trackIds": [
-        "business",
-        "care"
+      "tag": "SAMPLE",
+      "label": "Helped run a club, team or event",
+      "areaIds": [
+        "helping",
+        "adult"
       ]
-    }
-  ],
-  "tracks": [
-    {
-      "id": "care",
-      "name": "SAMPLE: Health and helping people",
-      "description": "SAMPLE: Work where you look after, teach or support others."
-    },
-    {
-      "id": "tech",
-      "name": "SAMPLE: Tech and building",
-      "description": "SAMPLE: Work where you make things or fix how they run."
-    },
-    {
-      "id": "business",
-      "name": "SAMPLE: Business and organizing",
-      "description": "SAMPLE: Work where you sell, plan or keep things moving."
     }
   ],
   "moves": [
     {
-      "id": "care-talk",
-      "trackId": "care",
-      "title": "SAMPLE: Ask someone in a helping job three questions",
-      "why": "SAMPLE: Hearing about a real workday helps you decide if it fits.",
-      "firstStep": "SAMPLE: Write down one person you could ask.",
-      "timeNeeded": "SAMPLE: 20 minutes",
-      "grades": [
-        "9",
-        "10",
-        "11",
-        "12",
-        "college"
+      "id": "health-questions",
+      "tag": "SAMPLE",
+      "title": "Ask someone who works in health three questions",
+      "insider": {
+        "rule": "SAMPLE: insider line goes here",
+        "whyNobodyTellsYou": "SAMPLE: insider line goes here"
+      },
+      "why": "Hearing about a real workday helps you decide if it fits.",
+      "firstStep": "Write down one person you could ask.",
+      "timeNeeded": "20 minutes",
+      "areaIds": [
+        "adult"
       ],
-      "needs": [],
-      "deadline": null,
-      "lastChecked": "2026-12-27"
-    },
-    {
-      "id": "care-shadow",
-      "trackId": "care",
-      "title": "SAMPLE: Spend a day watching someone at work",
-      "why": "SAMPLE: Seeing the job up close tells you more than reading about it.",
-      "firstStep": "SAMPLE: Ask one adult you know if you could visit their work.",
-      "timeNeeded": "SAMPLE: 1 day",
-      "grades": [
-        "11",
-        "12",
-        "college"
+      "goalIds": [
+        "health"
       ],
-      "needs": [
-        "rides",
-        "time"
-      ],
-      "deadline": "2027-05-15",
-      "lastChecked": "2026-12-27"
-    },
-    {
-      "id": "care-story",
-      "trackId": "care",
-      "title": "SAMPLE: Write down how you have helped someone",
-      "why": "SAMPLE: These notes can be used later in applications and interviews.",
-      "firstStep": "SAMPLE: Write two sentences about one time you helped.",
-      "timeNeeded": "SAMPLE: 15 minutes",
       "grades": [
         "9",
         "10",
@@ -143,118 +150,252 @@
         "12"
       ],
       "needs": [],
+      "classIds": [],
       "deadline": null,
       "lastChecked": "2026-12-27"
     },
     {
-      "id": "tech-page",
-      "trackId": "tech",
-      "title": "SAMPLE: Make a one-page list of things you built or fixed",
-      "why": "SAMPLE: It gives you something to show, not just talk about.",
-      "firstStep": "SAMPLE: List three things you built or fixed.",
-      "timeNeeded": "SAMPLE: 30 minutes",
-      "grades": [
-        "9",
-        "10",
-        "11",
-        "12",
-        "college"
+      "id": "health-shadow",
+      "tag": "SAMPLE",
+      "title": "Spend a day watching someone at work in health",
+      "insider": {
+        "rule": "SAMPLE: insider line goes here",
+        "whyNobodyTellsYou": "SAMPLE: insider line goes here"
+      },
+      "why": "Seeing the job up close tells you more than reading about it.",
+      "firstStep": "Ask one adult you know if you could visit their work.",
+      "timeNeeded": "1 day",
+      "areaIds": [
+        "depth",
+        "adult"
       ],
-      "needs": [],
-      "deadline": null,
-      "lastChecked": "2026-12-27"
-    },
-    {
-      "id": "tech-class",
-      "trackId": "tech",
-      "title": "SAMPLE: Ask about a computer class at your school",
-      "why": "SAMPLE: Some classes fill up or need a sign-up ahead of time.",
-      "firstStep": "SAMPLE: Ask a teacher or counselor which classes are open.",
-      "timeNeeded": "SAMPLE: 15 minutes",
-      "grades": [
-        "9",
-        "10",
-        "11"
+      "goalIds": [
+        "health"
       ],
-      "needs": [],
-      "deadline": "2027-03-01",
-      "lastChecked": "2026-12-27"
-    },
-    {
-      "id": "tech-parts",
-      "trackId": "tech",
-      "title": "SAMPLE: Buy a small kit and build something with it",
-      "why": "SAMPLE: Finishing a project shows you can learn on your own.",
-      "firstStep": "SAMPLE: Pick one thing you would like to build.",
-      "timeNeeded": "SAMPLE: A weekend",
       "grades": [
-        "9",
-        "10",
         "11",
-        "12",
-        "college"
+        "12"
       ],
       "needs": [
-        "money",
+        "rides",
         "time"
       ],
-      "deadline": null,
+      "classIds": [],
+      "deadline": "2027-05-15",
       "lastChecked": "2026-12-27"
     },
     {
-      "id": "business-resume",
-      "trackId": "business",
-      "title": "SAMPLE: Turn what you have done into three resume lines",
-      "why": "SAMPLE: Everyday work counts, but only if people can read about it.",
-      "firstStep": "SAMPLE: Write one line that starts with a verb, like \"Sold\" or \"Planned\".",
-      "timeNeeded": "SAMPLE: 25 minutes",
+      "id": "cs-feedback",
+      "tag": "SAMPLE",
+      "title": "Ask your computer science teacher for feedback on a project",
+      "insider": {
+        "rule": "SAMPLE: insider line goes here",
+        "whyNobodyTellsYou": "SAMPLE: insider line goes here"
+      },
+      "why": "Feedback makes the project better, and your teacher sees how you work.",
+      "firstStep": "Pick one project you want to improve.",
+      "timeNeeded": "30 minutes",
+      "areaIds": [
+        "adult",
+        "show"
+      ],
+      "goalIds": [
+        "computer-science"
+      ],
       "grades": [
         "9",
         "10",
         "11",
-        "12",
-        "college"
+        "12"
       ],
       "needs": [],
+      "classIds": [
+        "computer-science"
+      ],
       "deadline": null,
       "lastChecked": "2026-12-27"
     },
     {
-      "id": "business-overnight",
-      "trackId": "business",
-      "title": "SAMPLE: Join a weekend event away from home",
-      "why": "SAMPLE: You meet people who can answer questions later.",
-      "firstStep": "SAMPLE: Talk with your family about whether a weekend away could work.",
-      "timeNeeded": "SAMPLE: 2 days",
+      "id": "cs-project-page",
+      "tag": "SAMPLE",
+      "title": "Make a one-page list of things you built or fixed",
+      "insider": {
+        "rule": "SAMPLE: insider line goes here",
+        "whyNobodyTellsYou": "SAMPLE: insider line goes here"
+      },
+      "why": "It gives you something to show, not just talk about.",
+      "firstStep": "List three things you built or fixed.",
+      "timeNeeded": "30 minutes",
+      "areaIds": [
+        "show"
+      ],
+      "goalIds": [
+        "computer-science"
+      ],
+      "grades": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "needs": [],
+      "classIds": [],
+      "deadline": null,
+      "lastChecked": "2026-12-27"
+    },
+    {
+      "id": "weekly-log",
+      "tag": "SAMPLE",
+      "title": "Keep a weekly log of one thing you already do",
+      "insider": {
+        "rule": "SAMPLE: insider line goes here",
+        "whyNobodyTellsYou": "SAMPLE: insider line goes here"
+      },
+      "why": "A log shows how long you stuck with something and what changed.",
+      "firstStep": "Pick the one thing you would keep doing anyway.",
+      "timeNeeded": "5 minutes a week",
+      "areaIds": [
+        "depth",
+        "show"
+      ],
+      "goalIds": [
+        "health",
+        "computer-science",
+        "not-sure"
+      ],
+      "grades": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "needs": [],
+      "classIds": [],
+      "deadline": null,
+      "lastChecked": "2026-12-27"
+    },
+    {
+      "id": "help-weekly",
+      "tag": "SAMPLE",
+      "title": "Help the same person with the same thing every week",
+      "insider": {
+        "rule": "SAMPLE: insider line goes here",
+        "whyNobodyTellsYou": "SAMPLE: insider line goes here"
+      },
+      "why": "Coming back each week matters more than helping once.",
+      "firstStep": "Think of one person who already asks you for help.",
+      "timeNeeded": "1 hour a week",
+      "areaIds": [
+        "helping",
+        "depth"
+      ],
+      "goalIds": [
+        "health",
+        "computer-science",
+        "not-sure"
+      ],
+      "grades": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "needs": [],
+      "classIds": [],
+      "deadline": null,
+      "lastChecked": "2026-12-27"
+    },
+    {
+      "id": "tell-a-teacher",
+      "tag": "SAMPLE",
+      "title": "Tell a teacher what you might want to study",
+      "insider": {
+        "rule": "SAMPLE: insider line goes here",
+        "whyNobodyTellsYou": "SAMPLE: insider line goes here"
+      },
+      "why": "Adults can only look out for you if they know what you want.",
+      "firstStep": "Choose the teacher who knows you best.",
+      "timeNeeded": "10 minutes",
+      "areaIds": [
+        "adult"
+      ],
+      "goalIds": [
+        "health",
+        "computer-science",
+        "not-sure"
+      ],
+      "grades": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "needs": [],
+      "classIds": [],
+      "deadline": null,
+      "lastChecked": "2026-12-27"
+    },
+    {
+      "id": "weekend-away",
+      "tag": "SAMPLE",
+      "title": "Help run a weekend event away from home",
+      "insider": {
+        "rule": "SAMPLE: insider line goes here",
+        "whyNobodyTellsYou": "SAMPLE: insider line goes here"
+      },
+      "why": "You take on real work next to people you would not meet otherwise.",
+      "firstStep": "Talk with your family about whether a weekend away could work.",
+      "timeNeeded": "2 days",
+      "areaIds": [
+        "helping",
+        "adult"
+      ],
+      "goalIds": [
+        "health",
+        "computer-science",
+        "not-sure"
+      ],
       "grades": [
         "10",
         "11",
-        "12",
-        "college"
+        "12"
       ],
       "needs": [
         "money",
         "rides",
         "family"
       ],
+      "classIds": [],
       "deadline": null,
       "lastChecked": "2026-12-27"
     },
     {
-      "id": "business-expired",
-      "trackId": "business",
-      "title": "SAMPLE: Sign up for a workshop (date already passed)",
-      "why": "SAMPLE: This one shows that expired moves never appear.",
-      "firstStep": "SAMPLE: Nothing to do. This move should stay hidden.",
-      "timeNeeded": "SAMPLE: 1 hour",
+      "id": "expired-example",
+      "tag": "SAMPLE",
+      "title": "Sign up for a workshop (date already passed)",
+      "insider": {
+        "rule": "SAMPLE: insider line goes here",
+        "whyNobodyTellsYou": "SAMPLE: insider line goes here"
+      },
+      "why": "This one shows that expired moves never appear.",
+      "firstStep": "Nothing to do. This move should stay hidden.",
+      "timeNeeded": "1 hour",
+      "areaIds": [
+        "show"
+      ],
+      "goalIds": [
+        "health",
+        "computer-science",
+        "not-sure"
+      ],
       "grades": [
         "9",
         "10",
         "11",
-        "12",
-        "college"
+        "12"
       ],
       "needs": [],
+      "classIds": [],
       "deadline": "2026-01-15",
       "lastChecked": "2026-12-27"
     }

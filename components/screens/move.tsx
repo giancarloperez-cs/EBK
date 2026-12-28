@@ -1,5 +1,5 @@
 import { BigButton, Screen } from "@/components/screen";
-import type { Recommendation } from "@/lib/recommend";
+import type { Move } from "@/lib/types";
 
 /** Turns "2027-03-01" into "March 1, 2027" without shifting time zones. */
 function formatDate(date: string): string {
@@ -16,18 +16,19 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-type NextMoveProps = {
-  recommendation: Recommendation;
+type MoveProps = {
+  move: Move;
+  reason: string;
   onDone: () => void;
   onReject: () => void;
   onBack: () => void;
 };
 
-export function NextMoveScreen({ recommendation, onDone, onReject, onBack }: NextMoveProps) {
-  const { move, reason } = recommendation;
+export function MoveScreen({ move, reason, onDone, onReject, onBack }: MoveProps) {
   return (
     <Screen
       title={move.title}
+      tag={move.tag}
       onBack={onBack}
       footer={
         <>
@@ -43,38 +44,25 @@ export function NextMoveScreen({ recommendation, onDone, onReject, onBack }: Nex
         </>
       }
     >
-      <dl className="flex flex-col gap-4 pb-6">
-        <Fact label="Why it matters">{move.why}</Fact>
+      <section
+        aria-labelledby="insider-title"
+        className="flex flex-col gap-3 rounded-xl border-l-4 border-primary bg-accent p-4 text-accent-foreground"
+      >
+        <h2 id="insider-title" className="text-sm font-semibold">
+          The unwritten rule
+        </h2>
+        <p className="text-xl leading-snug font-medium">{move.insider.rule}</p>
+        <h3 className="text-sm font-semibold">Why nobody tells you</h3>
+        <p className="text-lg leading-snug">{move.insider.whyNobodyTellsYou}</p>
+      </section>
+      <dl className="flex flex-col gap-4">
         <Fact label="First step">{move.firstStep}</Fact>
         <Fact label="Time needed">{move.timeNeeded}</Fact>
-        {move.deadline && <Fact label="Deadline">SAMPLE: {formatDate(move.deadline)}</Fact>}
+        {move.deadline && <Fact label="Deadline">{formatDate(move.deadline)}</Fact>}
+        <Fact label="Why it matters">{move.why}</Fact>
         <Fact label="Why you’re seeing this">{reason}</Fact>
-        <Fact label="Last checked">SAMPLE: {formatDate(move.lastChecked)}</Fact>
+        <Fact label="Last checked">{formatDate(move.lastChecked)}</Fact>
       </dl>
-    </Screen>
-  );
-}
-
-type NoMovesProps = { onChange: () => void; onStartOver: () => void; onBack: () => void };
-
-export function NoMovesScreen({ onChange, onStartOver, onBack }: NoMovesProps) {
-  return (
-    <Screen
-      title="No moves left for now"
-      onBack={onBack}
-      footer={
-        <>
-          <BigButton onClick={onChange}>Change my answers</BigButton>
-          <BigButton variant="outline" onClick={onStartOver}>
-            Clear everything and start over
-          </BigButton>
-        </>
-      }
-    >
-      <p className="text-lg text-muted-foreground">
-        You’ve been through every move that fits your answers. Changing what you tapped may bring up
-        more.
-      </p>
     </Screen>
   );
 }

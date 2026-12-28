@@ -1,13 +1,15 @@
 "use client";
 
-import { AboutScreen } from "@/components/screens/about";
-import { ExperiencesScreen } from "@/components/screens/experiences";
-import { NextMoveScreen, NoMovesScreen } from "@/components/screens/next-move";
+import { MoveCard } from "@/components/move-card";
+import { GoalScreen } from "@/components/screens/goal";
+import { MainScreen } from "@/components/screens/main";
+import { MoveScreen } from "@/components/screens/move";
 import { StartScreen } from "@/components/screens/start";
-import { TracksScreen } from "@/components/screens/tracks";
 import { content } from "@/lib/content";
+import { buildProfile } from "@/lib/profile";
 import { EMPTY_PROGRESS, updateProgress, useProgress, type ScreenName } from "@/lib/progress";
-import { rankTracks, recommend } from "@/lib/recommend";
+import { recommend } from "@/lib/recommend";
+import type { Grade, Need } from "@/lib/types";
 
 /** Today on the student's phone, as YYYY-MM-DD. */
 function getToday(): string {
@@ -17,7 +19,7 @@ function getToday(): string {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
-function toggle<T>(list: T[], item: T): T[] {
+function toggle(list: string[], item: string): string[] {
   return list.includes(item) ? list.filter((other) => other !== item) : [...list, item];
 }
 
@@ -27,72 +29,80 @@ export function EbkApp() {
   const progress = useProgress();
   if (!progress) return null;
 
-  const { screen, grade, barriers, experienceIds, doneIds, rejectedIds } = progress;
+  const { screen, grade, experienceIds, longIds, needAnswers, classAnswers } = progress;
+  const { doneIds, rejectedIds } = progress;
+  // Ignores a saved goal that is no longer in content.json.
+  const goalId = content.goals.find(({ id }) => id === progress.goalId)?.id;
 
-  if (screen === "start" || (screen !== "about" && !grade)) {
-    return <StartScreen onNext={goTo("about")} />;
-  }
+  if (screen === "start") return <StartScreen onNext={goTo("goal")} />;
 
-  if (screen === "about" || !grade) {
+  if (screen === "goal" || !goalId) {
     return (
-      <AboutScreen
-        grade={grade}
-        barriers={barriers}
-        onGrade={(id) => updateProgress({ grade: id })}
-        onBarrier={(id) => updateProgress({ barriers: toggle(barriers, id) })}
+      <GoalScreen
+        goals={content.goals}
+        selectedId={goalId ?? null}
+        onPick={(id) => updateProgress({ goalId: id, screen: "main" })}
         onBack={goTo("start")}
-        onNext={goTo("experiences")}
       />
     );
   }
 
-  const rankedTracks = rankTracks(experienceIds, content);
+  const recommendation = grade
+    ? recommend({ ...progress, goalId, grade }, content, getToday())
+    : null;
 
-  // Also catches saved taps that no longer match anything in content.json.
-  if (screen === "experiences" || rankedTracks.length === 0) {
-    const knownIds = content.experiences.map(({ id }) => id);
+  if (screen === "move" && recommendation?.kind === "move") {
+    const { move, reason } = recommendation;
+    // Both go back to the main screen, where the profile and next card update.
     return (
-      <ExperiencesScreen
-        experiences={content.experiences}
-        selectedIds={experienceIds.filter((id) => knownIds.includes(id))}
-        onToggle={(id) => updateProgress({ experienceIds: toggle(experienceIds, id) })}
-        onBack={goTo("about")}
-        onNext={goTo("tracks")}
+      <MoveScreen
+        move={move}
+        reason={reason}
+        onDone={() => updateProgress({ doneIds: [...doneIds, move.id], screen: "main" })}
+        onReject={() => updateProgress({ rejectedIds: [...rejectedIds, move.id], screen: "main" })}
+        onBack={goTo("main")}
       />
     );
   }
 
-  if (screen === "tracks") {
-    return (
-      <TracksScreen
-        rankedTracks={rankedTracks}
-        onBack={goTo("experiences")}
-        onNext={goTo("next-move")}
-      />
-    );
-  }
+  const setGrade = (g: Grade) => updateProgress({ grade: g });
+  const setNeed = (need: Need, answer: boolean) =>
+    updateProgress({ needAnswers: { ...needAnswers, [need]: answer } });
+  const setClass = (id: string, answer: boolean) =>
+    updateProgress({ classAnswers: { ...classAnswers, [id]: answer } });
 
-  const student = { grade, barriers, experienceIds, doneIds, rejectedIds };
-  const recommendation = recommend(student, content, getToday());
-
-  if (!recommendation) {
-    return (
-      <NoMovesScreen
-        onChange={goTo("about")}
-        onStartOver={() => updateProgress(EMPTY_PROGRESS)}
-        onBack={goTo("tracks")}
-      />
-    );
-  }
-
-  const { id } = recommendation.move;
   return (
-    <NextMoveScreen
-      key={id}
-      recommendation={recommendation}
-      onDone={() => updateProgress({ doneIds: [...doneIds, id] })}
-      onReject={() => updateProgress({ rejectedIds: [...rejectedIds, id] })}
-      onBack={goTo("tracks")}
+    <MainScreen
+      content={content}
+      profile={buildProfile(progress, content)}
+      grade={grade}
+      experienceIds={experienceIds}
+      longIds={longIds}
+      needAnswers={needAnswers}
+      classAnswers={classAnswers}
+      onExperience={(id) =>
+        updateProgress({
+          experienceIds: toggle(experienceIds, id),
+          longIds: longIds.filter((other) => other !== id),
+        })
+      }
+      onLong={(id) => updateProgress({ longIds: toggle(longIds, id) })}
+      onGrade={setGrade}
+      onNeed={setNeed}
+      onClass={setClass}
+      onBack={goTo("goal")}
+      card={
+        <MoveCard
+          grade={grade}
+          recommendation={recommendation}
+          classes={content.classes}
+          onGrade={setGrade}
+          onNeed={setNeed}
+          onClass={setClass}
+          onOpen={goTo("move")}
+          onStartOver={() => updateProgress(EMPTY_PROGRESS)}
+        />
+      }
     />
   );
 }

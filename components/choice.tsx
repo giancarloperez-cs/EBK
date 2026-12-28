@@ -9,7 +9,7 @@ export function Choice({ label, selected, onTap }: ChoiceProps) {
       variant={selected ? "default" : "outline"}
       aria-pressed={selected}
       onClick={onTap}
-      className="h-auto min-h-12 w-full justify-between px-4 py-3 text-left text-base whitespace-normal"
+      className="h-auto min-h-12 w-full min-w-0 shrink justify-between px-4 py-3 text-left text-base whitespace-normal"
     >
       {label}
       <Check aria-hidden className={selected ? "" : "invisible"} />

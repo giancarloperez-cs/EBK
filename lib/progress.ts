@@ -1,48 +1,61 @@
 import { useSyncExternalStore } from "react";
-import type { Barrier, Grade } from "@/lib/types";
+import type { Answers, Grade } from "@/lib/types";
 
-export const SCREENS = ["start", "about", "experiences", "tracks", "next-move"] as const;
+const SCREENS = ["start", "goal", "main", "move"] as const;
 export type ScreenName = (typeof SCREENS)[number];
 
 export type Progress = {
   screen: ScreenName;
+  goalId: string | null;
   grade: Grade | null;
-  barriers: Barrier[];
   experienceIds: string[];
+  longIds: string[];
+  needAnswers: Answers;
+  classAnswers: Answers;
   doneIds: string[];
   rejectedIds: string[];
 };
 
 export const EMPTY_PROGRESS: Progress = {
   screen: "start",
+  goalId: null,
   grade: null,
-  barriers: [],
   experienceIds: [],
+  longIds: [],
+  needAnswers: {},
+  classAnswers: {},
   doneIds: [],
   rejectedIds: [],
 };
 
-const KEY = "ebk-progress";
+export const GRADES: Grade[] = ["9", "10", "11", "12"];
+
+// The number changes when the saved format does, so old data is ignored.
+const KEY = "ebk-progress-2";
 const listeners = new Set<() => void>();
 let current: Progress | null = null;
 
-const GRADES: Grade[] = ["9", "10", "11", "12", "college"];
-
 function textList(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item) => typeof item === "string") : [];
+}
+
+function answers(value: unknown): Answers {
+  if (typeof value !== "object" || value === null) return {};
+  return Object.fromEntries(Object.entries(value).filter(([, v]) => typeof v === "boolean"));
 }
 
 /** Anything missing or damaged in the saved data falls back to empty. */
 function read(): Progress {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}");
-    const grade = GRADES.find((g) => g === saved.grade) ?? null;
-    const screen = SCREENS.find((s) => s === saved.screen) ?? "start";
     return {
-      screen: grade ? screen : "start",
-      grade,
-      barriers: textList(saved.barriers) as Barrier[],
+      screen: SCREENS.find((s) => s === saved.screen) ?? "start",
+      goalId: typeof saved.goalId === "string" ? saved.goalId : null,
+      grade: GRADES.find((g) => g === saved.grade) ?? null,
       experienceIds: textList(saved.experienceIds),
+      longIds: textList(saved.longIds),
+      needAnswers: answers(saved.needAnswers),
+      classAnswers: answers(saved.classAnswers),
       doneIds: textList(saved.doneIds),
       rejectedIds: textList(saved.rejectedIds),
     };
