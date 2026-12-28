@@ -5,6 +5,7 @@ import { useState } from "react";
 import { CheckIn } from "@/components/check-in";
 import { TYPE_LABELS } from "@/components/resource-bits";
 import { ResourceCard } from "@/components/resource-card";
+import { SaveProgress } from "@/components/save-progress";
 import { Button } from "@/components/ui/button";
 import { content } from "@/lib/content";
 import { dateLabel, getToday } from "@/lib/dates";
@@ -120,6 +121,8 @@ export function Dashboard({ progress, student }: DashboardProps) {
               </ul>
             )}
           </section>
+
+          <SaveProgress choices={{ ...student, plan, rejectedIds }} />
         </div>
 
         <section aria-labelledby="moves-title" className="flex min-w-0 flex-col gap-4">
