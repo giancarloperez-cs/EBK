@@ -126,7 +126,8 @@
   }
   html {
     @apply font-sans;
-    /* Keeps focused items clear of the sticky buttons. */
+    /* Keeps focused items clear of the sticky search box and buttons. */
+    scroll-padding-top: 5rem;
     scroll-padding-bottom: 8rem;
   }
 }

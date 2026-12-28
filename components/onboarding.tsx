@@ -1,4 +1,5 @@
 import { Choice } from "@/components/choice";
+import { ExperiencePicker } from "@/components/experience-picker";
 import { Heading } from "@/components/heading";
 import { Button } from "@/components/ui/button";
 import { content } from "@/lib/content";
@@ -72,15 +73,9 @@ export function Onboarding({ progress }: { progress: Progress }) {
                 onTap={() => updateProgress({ grade: g, step: "experiences" })}
               />
             ))}
-          {step === "experiences" &&
-            content.experiences.map(({ id, label }) => (
-              <Choice
-                key={id}
-                label={label}
-                selected={experienceIds.includes(id)}
-                onTap={() => toggle(id)}
-              />
-            ))}
+          {step === "experiences" && (
+            <ExperiencePicker selectedIds={experienceIds} onToggle={toggle} />
+          )}
         </div>
       </div>
 
@@ -90,7 +85,7 @@ export function Onboarding({ progress }: { progress: Progress }) {
             className="h-12 w-full text-base"
             onClick={() => updateProgress({ step: "done" })}
           >
-            {experienceIds.length > 0 ? "Go to my dashboard" : "None of these yet"}
+            {experienceIds.length > 0 ? `Go to my dashboard (${experienceIds.length} picked)` : "None of these yet"}
           </Button>
         </div>
       )}

@@ -2,7 +2,13 @@ export type Grade = "9" | "10" | "11" | "12";
 export type ResourceType = "program" | "scholarship" | "class" | "money" | "self-study";
 
 export type Major = { id: string; name: string };
-export type Experience = { id: string; label: string };
+export type Experience = {
+  id: string;
+  label: string;
+  group: string;
+  /** Other words a student might search for. Not shown. */
+  searchWords: string;
+};
 
 /** Dates are YYYY-MM-DD. */
 export type Resource = {

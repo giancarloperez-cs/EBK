@@ -57,43 +57,243 @@
   "experiences": [
     {
       "id": "cared-for-family",
-      "label": "Took care of a family member"
+      "label": "Took care of a family member",
+      "group": "Family and home",
+      "searchWords": "grandparent sick disabled caregiver"
+    },
+    {
+      "id": "watched-kids",
+      "label": "Watched younger siblings or cousins",
+      "group": "Family and home",
+      "searchWords": "babysit brother sister kids"
     },
     {
       "id": "translated",
-      "label": "Translated for someone"
+      "label": "Translated for someone",
+      "group": "Family and home",
+      "searchWords": "interpret language spanish parents"
     },
     {
-      "id": "tutored",
-      "label": "Helped someone learn something"
+      "id": "handled-paperwork",
+      "label": "Helped family with forms, bills or appointments",
+      "group": "Family and home",
+      "searchWords": "paperwork doctor mail taxes"
     },
     {
-      "id": "volunteered",
-      "label": "Volunteered in my community"
+      "id": "cooked",
+      "label": "Cooked for my family",
+      "group": "Family and home",
+      "searchWords": "food meals kitchen"
     },
     {
-      "id": "fixed-device",
-      "label": "Fixed a phone or computer"
-    },
-    {
-      "id": "built-something",
-      "label": "Built a website, app or game"
-    },
-    {
-      "id": "made-videos",
-      "label": "Made videos or designs"
+      "id": "cared-for-animals",
+      "label": "Took care of animals or a garden",
+      "group": "Family and home",
+      "searchWords": "pets dog plants farm"
     },
     {
       "id": "worked-job",
-      "label": "Worked a job"
+      "label": "Worked a job",
+      "group": "Work and money",
+      "searchWords": "cashier restaurant store paid"
+    },
+    {
+      "id": "family-business",
+      "label": "Helped with a family business",
+      "group": "Work and money",
+      "searchWords": "shop truck stand parents"
+    },
+    {
+      "id": "odd-jobs",
+      "label": "Got paid for babysitting, cleaning or yard work",
+      "group": "Work and money",
+      "searchWords": "side hustle lawn"
     },
     {
       "id": "sold-something",
-      "label": "Sold something I made or found"
+      "label": "Sold something I made or found",
+      "group": "Work and money",
+      "searchWords": "resell sneakers business online"
+    },
+    {
+      "id": "helped-pay",
+      "label": "Earned money to help at home",
+      "group": "Work and money",
+      "searchWords": "bills rent family"
+    },
+    {
+      "id": "fixed-device",
+      "label": "Fixed a phone or computer",
+      "group": "Fixing and making",
+      "searchWords": "tech repair screen laptop"
+    },
+    {
+      "id": "fixed-house",
+      "label": "Fixed things around the house",
+      "group": "Fixing and making",
+      "searchWords": "repair plumbing paint tools"
+    },
+    {
+      "id": "worked-on-cars",
+      "label": "Worked on a car or bike",
+      "group": "Fixing and making",
+      "searchWords": "repair mechanic engine"
+    },
+    {
+      "id": "built-something",
+      "label": "Built a website, app or game",
+      "group": "Fixing and making",
+      "searchWords": "code coding roblox minecraft program"
+    },
+    {
+      "id": "made-videos",
+      "label": "Made videos or designs",
+      "group": "Fixing and making",
+      "searchWords": "edit youtube tiktok graphic"
+    },
+    {
+      "id": "made-art",
+      "label": "Drew, painted or took photos",
+      "group": "Fixing and making",
+      "searchWords": "art drawing photography"
+    },
+    {
+      "id": "made-music",
+      "label": "Played, sang or made music",
+      "group": "Fixing and making",
+      "searchWords": "instrument band beats choir"
+    },
+    {
+      "id": "hair-or-clothes",
+      "label": "Did hair, makeup or sewing",
+      "group": "Fixing and making",
+      "searchWords": "braids nails fashion clothes"
+    },
+    {
+      "id": "wrote",
+      "label": "Wrote stories, poems or a blog",
+      "group": "Fixing and making",
+      "searchWords": "writing fanfiction journalism"
+    },
+    {
+      "id": "gaming-team",
+      "label": "Played on a gaming team",
+      "group": "Games, sports and teams",
+      "searchWords": "esports video games fortnite valorant league"
+    },
+    {
+      "id": "ran-server",
+      "label": "Ran a Discord, server or group chat",
+      "group": "Games, sports and teams",
+      "searchWords": "moderator online community gaming"
+    },
+    {
+      "id": "played-sport",
+      "label": "Played a sport",
+      "group": "Games, sports and teams",
+      "searchWords": "soccer basketball football athlete"
+    },
+    {
+      "id": "coached",
+      "label": "Coached or reffed",
+      "group": "Games, sports and teams",
+      "searchWords": "referee sports train"
+    },
+    {
+      "id": "performed",
+      "label": "Danced or acted",
+      "group": "Games, sports and teams",
+      "searchWords": "dance theater drama play cheer"
     },
     {
       "id": "ran-event",
-      "label": "Helped run a club, team or event"
+      "label": "Helped run a club, team or event",
+      "group": "Games, sports and teams",
+      "searchWords": "leader captain president organize"
+    },
+    {
+      "id": "volunteered",
+      "label": "Volunteered in my community",
+      "group": "Church and community",
+      "searchWords": "service hours charity"
+    },
+    {
+      "id": "helped-worship",
+      "label": "Helped at church, mosque or temple",
+      "group": "Church and community",
+      "searchWords": "religion faith usher synagogue"
+    },
+    {
+      "id": "youth-group",
+      "label": "Went to a youth group",
+      "group": "Church and community",
+      "searchWords": "church religion faith club"
+    },
+    {
+      "id": "taught-kids",
+      "label": "Taught or led younger kids",
+      "group": "Church and community",
+      "searchWords": "sunday school church camp"
+    },
+    {
+      "id": "gave-food",
+      "label": "Collected or gave out food or clothes",
+      "group": "Church and community",
+      "searchWords": "pantry drive donate church"
+    },
+    {
+      "id": "helped-neighbor",
+      "label": "Helped a neighbor",
+      "group": "Church and community",
+      "searchWords": "elderly errands groceries"
+    },
+    {
+      "id": "spoke-up",
+      "label": "Spoke up about something that mattered",
+      "group": "Church and community",
+      "searchWords": "protest activism petition"
+    },
+    {
+      "id": "kept-tradition",
+      "label": "Took part in a cultural tradition",
+      "group": "Church and community",
+      "searchWords": "folklorico powwow heritage quinceañera"
+    },
+    {
+      "id": "tutored",
+      "label": "Helped someone learn something",
+      "group": "School and learning",
+      "searchWords": "tutor teach homework"
+    },
+    {
+      "id": "taught-myself",
+      "label": "Taught myself a skill",
+      "group": "School and learning",
+      "searchWords": "online youtube learn"
+    },
+    {
+      "id": "science-project",
+      "label": "Did a science or research project",
+      "group": "School and learning",
+      "searchWords": "fair experiment lab"
+    },
+    {
+      "id": "hard-class",
+      "label": "Took an honors, AP or college class",
+      "group": "School and learning",
+      "searchWords": "advanced dual enrollment"
+    },
+    {
+      "id": "welcomed-student",
+      "label": "Helped a new student fit in",
+      "group": "School and learning",
+      "searchWords": "friend mentor"
+    },
+    {
+      "id": "student-government",
+      "label": "Joined student government",
+      "group": "School and learning",
+      "searchWords": "council president class asb"
     }
   ],
   "resources": [
@@ -125,7 +325,8 @@
       ],
       "experienceIds": [
         "cared-for-family",
-        "volunteered"
+        "volunteered",
+        "science-project"
       ],
       "opensOn": null,
       "deadline": "2027-02-01",
@@ -163,7 +364,8 @@
       ],
       "experienceIds": [
         "cared-for-family",
-        "volunteered"
+        "volunteered",
+        "watched-kids"
       ],
       "opensOn": "2027-01-11",
       "deadline": "2027-01-15",
@@ -203,7 +405,8 @@
         "psychology"
       ],
       "experienceIds": [
-        "tutored"
+        "tutored",
+        "science-project"
       ],
       "opensOn": null,
       "deadline": null,
@@ -320,7 +523,9 @@
       ],
       "experienceIds": [
         "built-something",
-        "fixed-device"
+        "fixed-device",
+        "taught-myself",
+        "ran-server"
       ],
       "opensOn": null,
       "deadline": null,
@@ -363,7 +568,9 @@
       ],
       "experienceIds": [
         "built-something",
-        "tutored"
+        "tutored",
+        "science-project",
+        "fixed-device"
       ],
       "opensOn": "2027-01-06",
       "deadline": "2027-02-05",
@@ -461,7 +668,9 @@
         "12"
       ],
       "majorIds": [],
-      "experienceIds": [],
+      "experienceIds": [
+        "hard-class"
+      ],
       "opensOn": null,
       "deadline": null,
       "dateNote": "Opens each term. Check the class schedule.",
@@ -529,7 +738,10 @@
       ],
       "experienceIds": [
         "built-something",
-        "fixed-device"
+        "fixed-device",
+        "science-project",
+        "fixed-house",
+        "worked-on-cars"
       ],
       "opensOn": null,
       "deadline": "2027-01-21",
@@ -594,7 +806,12 @@
       "majorIds": [],
       "experienceIds": [
         "volunteered",
-        "ran-event"
+        "ran-event",
+        "student-government",
+        "coached",
+        "helped-worship",
+        "gave-food",
+        "taught-kids"
       ],
       "opensOn": "2027-08-03",
       "deadline": "2027-09-30",
@@ -732,7 +949,9 @@
       ],
       "majorIds": [],
       "experienceIds": [
-        "tutored"
+        "tutored",
+        "taught-myself",
+        "hard-class"
       ],
       "opensOn": null,
       "deadline": "2027-03-12",

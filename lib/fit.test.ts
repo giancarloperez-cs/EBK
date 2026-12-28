@@ -46,7 +46,7 @@ const content: Content = {
     { id: "cs", name: "Computer science" },
     { id: "not-sure", name: "Not sure yet" },
   ],
-  experiences: [{ id: "built", label: "Built an app" }],
+  experiences: [{ id: "built", label: "Built an app", group: "", searchWords: "" }],
   resources: [],
 };
 const student: Student = { majorId: "cs", grade: "11", experienceIds: ["built"] };
