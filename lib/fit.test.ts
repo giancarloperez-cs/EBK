@@ -63,6 +63,8 @@ test("majorRule: matches, any major, not sure, or something to check", () => {
   assert.deepEqual(majorRule(make("any"), "health", content), {});
   assert.match(majorRule(health, "not-sure", content).reason ?? "", /try out health/);
   assert.match(majorRule(health, "cs", content).check ?? "", /health/);
+  const both = make("b", { majorIds: ["health", "cs"] });
+  assert.match(majorRule(both, "not-sure", content).reason ?? "", /health and computer science/);
 });
 
 test("experienceRule names the experience it builds on", () => {

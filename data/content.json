@@ -1,4 +1,5 @@
 {
+  "majorsNote": "SAMPLE list. Placeholder majors until we load a real college majors dataset.",
   "majors": [
     {
       "id": "health",
@@ -7,6 +8,46 @@
     {
       "id": "computer-science",
       "name": "Computer science"
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering"
+    },
+    {
+      "id": "biology",
+      "name": "Biology"
+    },
+    {
+      "id": "math",
+      "name": "Math"
+    },
+    {
+      "id": "psychology",
+      "name": "Psychology"
+    },
+    {
+      "id": "business",
+      "name": "Business"
+    },
+    {
+      "id": "education",
+      "name": "Education"
+    },
+    {
+      "id": "art",
+      "name": "Art"
+    },
+    {
+      "id": "film",
+      "name": "Film"
+    },
+    {
+      "id": "political-science",
+      "name": "Political science"
+    },
+    {
+      "id": "social-work",
+      "name": "Social work"
     },
     {
       "id": "not-sure",
@@ -79,7 +120,8 @@
         "11"
       ],
       "majorIds": [
-        "health"
+        "health",
+        "biology"
       ],
       "experienceIds": [
         "cared-for-family",
@@ -156,7 +198,9 @@
         "12"
       ],
       "majorIds": [
-        "health"
+        "health",
+        "biology",
+        "psychology"
       ],
       "experienceIds": [
         "tutored"
@@ -312,7 +356,10 @@
       ],
       "majorIds": [
         "health",
-        "computer-science"
+        "computer-science",
+        "engineering",
+        "biology",
+        "math"
       ],
       "experienceIds": [
         "built-something",
@@ -476,7 +523,9 @@
         "12"
       ],
       "majorIds": [
-        "computer-science"
+        "computer-science",
+        "engineering",
+        "math"
       ],
       "experienceIds": [
         "built-something",

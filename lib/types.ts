@@ -34,7 +34,13 @@ export type Resource = {
   lastChecked: string;
 };
 
-export type Content = { majors: Major[]; experiences: Experience[]; resources: Resource[] };
+export type Content = {
+  /** Says the majors are placeholders. Not shown in the app. */
+  majorsNote?: string;
+  majors: Major[];
+  experiences: Experience[];
+  resources: Resource[];
+};
 
 export type Student = { majorId: string; grade: Grade; experienceIds: string[] };
 

@@ -12,6 +12,11 @@ export type RankedResource = { resource: Resource; fit: Fit };
 
 type Note = { reason?: string; check?: string };
 
+/** Turns ["a", "b", "c"] into "a, b and c". */
+function listNames(names: string[]): string {
+  return new Intl.ListFormat("en-GB", { type: "conjunction" }).format(names);
+}
+
 // --- Rules: each one looks at a single thing. None of them hides a resource. ---
 
 export function gradeRule(grades: Grade[], grade: Grade): Note {
@@ -22,10 +27,11 @@ export function gradeRule(grades: Grade[], grade: Grade): Note {
 
 export function majorRule(resource: Resource, majorId: string, content: Content): Note {
   if (resource.majorIds.length === 0) return {};
-  const names = content.majors
-    .filter(({ id }) => resource.majorIds.includes(id))
-    .map(({ name }) => name.toLowerCase())
-    .join(" and ");
+  const names = listNames(
+    content.majors
+      .filter(({ id }) => resource.majorIds.includes(id))
+      .map(({ name }) => name.toLowerCase()),
+  );
   if (majorId === "not-sure") return { reason: `A way to try out ${names}.` };
   if (resource.majorIds.includes(majorId)) return { reason: `Matches your major.` };
   return { check: `Built around ${names}, not your major.` };
