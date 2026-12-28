@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  canStartSoon,
   experienceRule,
   getFit,
   gradeRule,
   limitedRule,
   majorRule,
+  pickStart,
   rankResources,
   removeExpired,
 } from "./fit.ts";
@@ -107,4 +109,21 @@ test("rankResources sorts by fit, reasons, cost, deadline, and never hides a poo
     "general",
     "wrong-grade",
   ]);
+});
+
+test("pickStart prefers a free move that fits, then falls back to the first", () => {
+  const paid = make("paid", { majorIds: ["cs"], isFree: false });
+  const wrongGrade = make("free-wrong-grade", { grades: ["9"] });
+  const later = make("later", { majorIds: ["cs"], opensOn: "2027-08-03" });
+  const pick = (list: Resource[]) => pickStart(rankResources(list, student, content), TODAY)?.resource.id;
+  assert.equal(pick([paid, make("free"), wrongGrade]), "free");
+  assert.equal(pick([later, make("free")]), "free");
+  assert.equal(pick([paid, wrongGrade]), "paid");
+  assert.equal(pick([]), undefined);
+});
+
+test("canStartSoon allows no opening date and up to 60 days away", () => {
+  assert.ok(canStartSoon(make("any-time"), TODAY));
+  assert.ok(canStartSoon(make("day-60", { opensOn: "2027-03-11" }), TODAY));
+  assert.ok(!canStartSoon(make("day-61", { opensOn: "2027-03-12" }), TODAY));
 });

@@ -12,6 +12,12 @@ const TITLES: Record<Exclude<Step, "done">, string> = {
   experiences: "What have you already done?",
 };
 
+const LAYOUTS: Record<Exclude<Step, "done">, string> = {
+  major: "grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4",
+  grade: "grid grid-cols-2 gap-3 md:grid-cols-4",
+  experiences: "flex flex-col",
+};
+
 export function Onboarding({ progress }: { progress: Progress }) {
   const { majorId, grade, experienceIds } = progress;
   // Without a major and grade there is nothing to show yet, so go back for them.
@@ -27,7 +33,7 @@ export function Onboarding({ progress }: { progress: Progress }) {
     });
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pt-4">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pt-4 md:max-w-5xl md:px-8">
       <div className="flex h-11 items-center justify-between">
         {step === "major" ? (
           <span className="text-xl font-bold text-primary">EBK</span>
@@ -54,7 +60,7 @@ export function Onboarding({ progress }: { progress: Progress }) {
           </p>
         </div>
 
-        <div className={step === "grade" ? "grid grid-cols-2 gap-3" : "flex flex-col gap-3"}>
+        <div className={LAYOUTS[step]}>
           {step === "major" &&
             content.majors.map(({ id, name }) => (
               <Choice
@@ -80,9 +86,9 @@ export function Onboarding({ progress }: { progress: Progress }) {
       </div>
 
       {step === "experiences" && (
-        <div className="sticky bottom-0 -mx-5 border-t bg-background px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="sticky bottom-0 -mx-5 flex justify-end border-t bg-background px-5 md:-mx-8 md:px-8 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <Button
-            className="h-12 w-full text-base"
+            className="h-12 w-full text-base md:w-auto md:px-8"
             onClick={() => updateProgress({ step: "done" })}
           >
             {experienceIds.length > 0 ? `Go to my dashboard (${experienceIds.length} picked)` : "None of these yet"}

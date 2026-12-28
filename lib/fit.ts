@@ -94,3 +94,20 @@ export function rankResources(
         deadline(a).localeCompare(deadline(b)),
     );
 }
+
+const DAY = 24 * 60 * 60 * 1000;
+
+/** False when it doesn't open for more than 60 days. */
+export function canStartSoon({ opensOn }: Resource, today: string): boolean {
+  return opensOn === null || Date.parse(opensOn) - Date.parse(today) <= 60 * DAY;
+}
+
+/** The one move to start with: the best free one that fits and can start soon, or else the first. */
+export function pickStart(ranked: RankedResource[], today: string): RankedResource | undefined {
+  return (
+    ranked.find(
+      ({ resource, fit }) =>
+        resource.isFree && fit.level !== "Check first" && canStartSoon(resource, today),
+    ) ?? ranked[0]
+  );
+}

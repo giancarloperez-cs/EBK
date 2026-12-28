@@ -519,7 +519,9 @@
         "12"
       ],
       "majorIds": [
-        "computer-science"
+        "computer-science",
+        "engineering",
+        "math"
       ],
       "experienceIds": [
         "built-something",

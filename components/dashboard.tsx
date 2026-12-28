@@ -9,7 +9,7 @@ import { SaveProgress } from "@/components/save-progress";
 import { Button } from "@/components/ui/button";
 import { content } from "@/lib/content";
 import { dateLabel, getToday } from "@/lib/dates";
-import { rankResources, removeExpired } from "@/lib/fit";
+import { pickStart, rankResources, removeExpired } from "@/lib/fit";
 import { answerCheckIn, nextCheckIn } from "@/lib/plan";
 import { updateProgress, type Progress } from "@/lib/progress";
 import type { Resource, ResourceType, Student } from "@/lib/types";
@@ -33,7 +33,8 @@ export function Dashboard({ progress, student }: DashboardProps) {
     ({ id }) => !rejectedIds.includes(id) && !plan.some((item) => item.id === id),
   );
   const ranked = rankResources(open, student, content);
-  const [start, ...rest] = ranked;
+  const start = pickStart(ranked, today);
+  const rest = ranked.filter((item) => item !== start);
   const shown = rest.filter(({ resource }) => filter === "all" || resource.type === filter);
 
   const major = content.majors.find(({ id }) => id === student.majorId)?.name;
@@ -129,8 +130,8 @@ export function Dashboard({ progress, student }: DashboardProps) {
             </ul>
 
             {hidden.length > 0 && (
-              <details className="rounded-xl border p-4">
-                <summary className="cursor-pointer font-medium">
+              <details className="rounded-xl border px-4 py-1">
+                <summary className="cursor-pointer py-2.5 font-medium">
                   Not for me ({hidden.length})
                 </summary>
                 <ul className="mt-2 divide-y">
