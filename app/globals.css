@@ -55,18 +55,18 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.48 0.1 165);
+  --primary: oklch(0.5 0.2 262);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.96 0.025 165);
-  --accent-foreground: oklch(0.3 0.06 165);
+  --accent: oklch(0.965 0.02 262);
+  --accent-foreground: oklch(0.36 0.15 262);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.6 0.1 165);
+  --ring: oklch(0.6 0.17 262);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -126,7 +126,7 @@
   }
   html {
     @apply font-sans;
-    /* Keeps focused items clear of the sticky profile and move card. */
-    scroll-padding-block: 9rem 12rem;
+    /* Keeps focused items clear of the sticky buttons. */
+    scroll-padding-bottom: 8rem;
   }
 }

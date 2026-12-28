@@ -1,53 +1,46 @@
 export type Grade = "9" | "10" | "11" | "12";
-export type Need = "money" | "rides" | "time" | "family";
-export type AreaId = "depth" | "show" | "helping" | "adult";
-export type Level = "Not yet" | "Started" | "Strong";
+export type ResourceType = "program" | "scholarship" | "class" | "money" | "self-study";
 
-/** "SAMPLE" marks a placeholder. Real content leaves it out. */
-type Tagged = { id: string; tag?: string };
+export type Major = { id: string; name: string };
+export type Experience = { id: string; label: string };
 
-export type Goal = Tagged & { name: string };
-export type Area = { id: AreaId; name: string };
-export type SchoolClass = Tagged & { name: string };
-/** Depth is never listed here. It comes from sticking with something. */
-export type Experience = Tagged & { label: string; areaIds: AreaId[] };
-
-export type Move = Tagged & {
-  title: string;
-  /** The unwritten rule. A move without both parts is never shown. */
-  insider: { rule: string; whyNobodyTellsYou: string };
-  why: string;
+/** Dates are YYYY-MM-DD. */
+export type Resource = {
+  id: string;
+  type: ResourceType;
+  name: string;
+  summary: string;
   firstStep: string;
+  pros: string[];
+  cons: string[];
+  cost: string;
+  /** false when it costs something, or the official page doesn't say. */
+  isFree: boolean;
   timeNeeded: string;
-  areaIds: AreaId[];
-  goalIds: string[];
+  whoCanApply: string;
+  /** Set when it is only for some students and we don't ask about that. */
+  limitedTo: string | null;
   grades: Grade[];
-  needs: Need[];
-  classIds: string[];
-  /** Dates are YYYY-MM-DD. null means there is no deadline. */
+  /** Empty means it suits any major. */
+  majorIds: string[];
+  /** Experiences this builds on. */
+  experienceIds: string[];
+  opensOn: string | null;
   deadline: string | null;
+  dateNote: string | null;
+  /** The official page. */
+  url: string;
+  insiderTip: string | null;
   lastChecked: string;
 };
 
-export type Content = {
-  goals: Goal[];
-  areas: Area[];
-  classes: SchoolClass[];
-  experiences: Experience[];
-  moves: Move[];
-};
+export type Content = { majors: Major[]; experiences: Experience[]; resources: Resource[] };
 
-/** Yes/no answers. Anything not listed has not been asked yet. */
-export type Answers = Partial<Record<string, boolean>>;
+export type Student = { majorId: string; grade: Grade; experienceIds: string[] };
 
-export type Student = {
-  goalId: string;
-  grade: Grade;
-  experienceIds: string[];
-  /** Experiences they have stuck with for a year or more. */
-  longIds: string[];
-  needAnswers: Answers;
-  classAnswers: Answers;
-  doneIds: string[];
-  rejectedIds: string[];
+export type PlanItem = {
+  id: string;
+  status: "doing" | "done";
+  /** The last day they told us about it. */
+  checkedOn: string;
 };

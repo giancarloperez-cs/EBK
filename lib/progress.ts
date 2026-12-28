@@ -1,37 +1,34 @@
 import { useSyncExternalStore } from "react";
-import type { Answers, Grade } from "@/lib/types";
+import type { Grade, PlanItem } from "@/lib/types";
 
-const SCREENS = ["start", "goal", "main", "move"] as const;
-export type ScreenName = (typeof SCREENS)[number];
+const STEPS = ["major", "grade", "experiences", "done"] as const;
+export type Step = (typeof STEPS)[number];
 
 export type Progress = {
-  screen: ScreenName;
-  goalId: string | null;
+  /** Where they are in onboarding. "done" shows the dashboard. */
+  step: Step;
+  majorId: string | null;
   grade: Grade | null;
   experienceIds: string[];
-  longIds: string[];
-  needAnswers: Answers;
-  classAnswers: Answers;
-  doneIds: string[];
+  plan: PlanItem[];
   rejectedIds: string[];
+  lastCheckIn: string | null;
 };
 
 export const EMPTY_PROGRESS: Progress = {
-  screen: "start",
-  goalId: null,
+  step: "major",
+  majorId: null,
   grade: null,
   experienceIds: [],
-  longIds: [],
-  needAnswers: {},
-  classAnswers: {},
-  doneIds: [],
+  plan: [],
   rejectedIds: [],
+  lastCheckIn: null,
 };
 
 export const GRADES: Grade[] = ["9", "10", "11", "12"];
 
 // The number changes when the saved format does, so old data is ignored.
-const KEY = "ebk-progress-2";
+const KEY = "ebk-progress-3";
 const listeners = new Set<() => void>();
 let current: Progress | null = null;
 
@@ -39,9 +36,14 @@ function textList(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item) => typeof item === "string") : [];
 }
 
-function answers(value: unknown): Answers {
-  if (typeof value !== "object" || value === null) return {};
-  return Object.fromEntries(Object.entries(value).filter(([, v]) => typeof v === "boolean"));
+function planList(value: unknown): PlanItem[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter(
+    (item) =>
+      typeof item?.id === "string" &&
+      typeof item.checkedOn === "string" &&
+      (item.status === "doing" || item.status === "done"),
+  );
 }
 
 /** Anything missing or damaged in the saved data falls back to empty. */
@@ -49,15 +51,13 @@ function read(): Progress {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}");
     return {
-      screen: SCREENS.find((s) => s === saved.screen) ?? "start",
-      goalId: typeof saved.goalId === "string" ? saved.goalId : null,
+      step: STEPS.find((s) => s === saved.step) ?? "major",
+      majorId: typeof saved.majorId === "string" ? saved.majorId : null,
       grade: GRADES.find((g) => g === saved.grade) ?? null,
       experienceIds: textList(saved.experienceIds),
-      longIds: textList(saved.longIds),
-      needAnswers: answers(saved.needAnswers),
-      classAnswers: answers(saved.classAnswers),
-      doneIds: textList(saved.doneIds),
+      plan: planList(saved.plan),
       rejectedIds: textList(saved.rejectedIds),
+      lastCheckIn: typeof saved.lastCheckIn === "string" ? saved.lastCheckIn : null,
     };
   } catch {
     return EMPTY_PROGRESS;

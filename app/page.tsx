@@ -1,5 +1,5 @@
-import { EbkApp } from "@/components/ebk-app";
+import { Home } from "@/components/home";
 
-export default function Home() {
-  return <EbkApp />;
+export default function Page() {
+  return <Home />;
 }

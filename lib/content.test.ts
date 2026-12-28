@@ -6,7 +6,7 @@ import type { Content } from "./types.ts";
 const content: Content = JSON.parse(
   readFileSync(new URL("../data/content.json", import.meta.url), "utf8"),
 );
-const { goals, areas, classes, experiences, moves } = content;
+const { majors, experiences, resources } = content;
 
 test("every ID is unique and every link points to something real", () => {
   const idsOf = (list: { id: string }[]) => {
@@ -14,37 +14,27 @@ test("every ID is unique and every link points to something real", () => {
     assert.equal(ids.size, list.length);
     return ids;
   };
-  idsOf(experiences);
-  idsOf(moves);
-  const goalIds = idsOf(goals);
-  const areaIds = idsOf(areas);
-  const classIds = idsOf(classes);
-
-  for (const experience of experiences) {
-    assert.ok(experience.areaIds.length > 0);
-    assert.ok(experience.areaIds.every((id) => areaIds.has(id) && id !== "depth"));
-  }
-  for (const move of moves) {
-    assert.ok(move.areaIds.length > 0 && move.areaIds.every((id) => areaIds.has(id)));
-    assert.ok(move.goalIds.length > 0 && move.goalIds.every((id) => goalIds.has(id)));
-    assert.ok(move.classIds.every((id) => classIds.has(id)));
+  idsOf(resources);
+  const majorIds = idsOf(majors);
+  const experienceIds = idsOf(experiences);
+  for (const resource of resources) {
+    assert.ok(resource.majorIds.every((id) => majorIds.has(id)), resource.id);
+    assert.ok(resource.experienceIds.every((id) => experienceIds.has(id)), resource.id);
   }
 });
 
-test("grades, needs and dates use values the app understands", () => {
+test("every resource has pros, cons, an official link and usable dates", () => {
   const isDate = (text: string) =>
     /^\d{4}-\d{2}-\d{2}$/.test(text) && !Number.isNaN(Date.parse(text));
-  for (const move of moves) {
-    assert.ok(move.grades.length > 0);
-    assert.ok(move.grades.every((g) => ["9", "10", "11", "12"].includes(g)));
-    assert.ok(move.needs.every((n) => ["money", "rides", "time", "family"].includes(n)));
-    assert.ok(move.deadline === null || isDate(move.deadline));
-    assert.ok(isDate(move.lastChecked));
-  }
-});
-
-test("every move has an insider line", () => {
-  for (const { insider } of moves) {
-    assert.ok(insider.rule.trim() && insider.whyNobodyTellsYou.trim());
+  const types = ["program", "scholarship", "class", "money", "self-study"];
+  for (const r of resources) {
+    assert.ok(types.includes(r.type), r.id);
+    assert.ok(r.pros.length > 0 && r.cons.length > 0, r.id);
+    assert.ok(r.url.startsWith("https://"), r.id);
+    assert.ok(r.grades.length > 0 && r.grades.every((g) => ["9", "10", "11", "12"].includes(g)), r.id);
+    assert.ok(r.opensOn === null || isDate(r.opensOn), r.id);
+    assert.ok(r.deadline === null || isDate(r.deadline), r.id);
+    assert.ok(r.deadline || r.dateNote || r.opensOn, `${r.id} says nothing about dates`);
+    assert.ok(isDate(r.lastChecked), r.id);
   }
 });
