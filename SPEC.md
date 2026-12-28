@@ -1,108 +1,140 @@
 # PROJECT SPEC
 
-EBK gives students the resources and know-how that connected kids already
-get at home. A short onboarding learns who they are. After that, a
-dashboard shows their experiences, real things they could do next, and
-what they have decided to do. Mobile first. Everyone here is aiming for
-college.
+EBK is for LA high schoolers who work hard but have nobody at home or
+school telling them how college really works. Connected kids get told the
+unwritten rules. EBK tells everyone else.
 
-This is a prototype: no login, no database, and no AI inside the app.
+It must beat asking ChatGPT. ChatGPT answers questions. EBK tells students
+what they didn't know to ask, then follows up on whether they did it. The
+insider lines are the product. Moves come second.
 
-The student does the work. We never write it for them.
+It is not a directory, a career quiz, a chatbot, or a tool that writes or
+does the work for students. This version has no login, no database, no
+server calls and no AI.
 
 ## Screens
 
-1. Onboarding, kept short: major ("Not sure yet" is a real choice), grade,
-   and tapping what they already do from a grouped list with a search box.
-   The list includes things students don't think count, such as caring for
-   family, translating and church
-2. Dashboard, the home screen from then on:
-   - Start here: one move, with its first step
-   - See more: every other move, which can be filtered by type
-   - My plan: what they said yes to, with its status and deadline
-   - My experiences: a list they can add to and edit
-   - Save my progress: makes their progress link
-3. Resource page: what it is, how it fits them, pros and cons, cost, time
-   needed, who can apply, deadline, official link and last-checked date.
-   Buttons: "I want to do this" and "Not for me"
+1. Start: one plain sentence and one button
+2. Setup, under a minute: grade, major (12 placeholders plus "Not sure
+   yet"), and where they want to apply: UC, Cal State, private or Ivy,
+   community college, not sure. They can pick more than one
+3. What you already do: about 40 things to tap, grouped, with search. Each
+   one they pick can be marked "1+ year". Tapping gives an instant response
+4. Home, in this order:
+   - "3 things nobody told you": insider lines for this student. The
+     biggest thing on the page. The number changes to match how many real
+     lines fit, and the section is hidden when none do
+   - Start here: one move, why it fits, first step, time
+   - Their plan: To do, Doing, Done
+   - Where they stand in four areas, in words: depth in one thing,
+     something real to show, helping others, an adult who can vouch for
+     them. We can't know that an adult will vouch, so we say who might and
+     tell them to ask. No scores or percentages
+   - More moves, behind "See more"
+5. Move page: insider line, why it fits, first step, smaller step, time,
+   cost, deadline, who can apply, pros and cons, official link, last
+   checked. Buttons: "I'll do this", "Stuck" (shows the smaller step), "Not
+   for me"
+6. Check-in: when they return another day, ask about one move: Did it,
+   Still on it, Stuck, Dropped it. After "Did it", ask "What do you wish
+   you knew before this?" It saves on their device only, and says so
 
-## Resources
+## Picking moves
 
-Types: programs, scholarships, free classes, help paying for things (such
-as AP exam fees), and self-study (such as studying for an AP exam alone).
+Plain code in lib/recommend.ts, with tests.
 
-Every resource has pros and cons, so students can decide for themselves.
-It can also have an insider tip. Tips are supplied by hand, never made up,
-and nothing shows when there isn't one.
+1. Remove closed, wrong grade, wrong school type, done, rejected, blocked
+   and unconfirmed moves
+2. Rank by biggest gap, then major, then what they already do. Moves that
+   fit about equally go in order of which closes sooner
+3. Give a reason that names something they tapped
 
-## Fit
+- Start here also skips moves that cost money, are about another major, are
+  for a group we didn't ask about, have no dates posted, or open more than
+  60 days away. If nothing is left, it shows the first in the list
+- If a move is for a group we didn't ask about, say who it's for. Never
+  guess
+- If something about who can apply is unclear, say "Ask them", with what to
+  ask
+- SAT moves only show for private colleges or "Not sure yet". UC and Cal
+  State don't use SAT scores for admission
+- Never score grades. Suggest classes to ask about only once we have an
+  official source for them
+- Ask what gets in the way only when a move needs it: works, watches
+  siblings, no ride, can't pay fees, no laptop, no one to ask
+- Say "strengthens your application", never "gets you in"
 
-Fit is a suggestion, not a gate. Simple rules in lib/fit.ts compare each
-resource with the student's major, grade and experiences, sort the list,
-and say why in plain words. A poor match moves down the list and says what
-to check, but it stays visible and they can still go for it. Only expired
-resources, and ones they marked "Not for me", leave the list. "Not for
-me" can be undone.
+## Content
 
-Start here shows the best move that is free, isn't marked "Check first" and
-opens within 60 days. If nothing passes, it shows the first in the list.
+data/content.json holds everything, linked by ID. The majors are a SAMPLE
+list until we load a real dataset.
 
-We never show a score or the odds of getting in.
+- I write the insider lines. Each has text, who it applies to, a source
+  link and the date it was checked. Placeholders are marked SAMPLE and only
+  show in DEMO
+- Every move is checked on its official page: link, dates, closing time,
+  cost and who can apply. With no closing time on the page, say "check the
+  time". With no dates yet, say so and say what to ask them
+- A move whose facts weren't confirmed has confirmed: false and never shows
+- Times are Los Angeles time
+- Never invent programs, deadlines, statistics, quotes or testimonials
 
-## Check-ins
+## DEMO
 
-When a student comes back, the dashboard asks about one thing in their
-plan: "Still on it", "Done" or "Dropped it". Then it asks if they have
-anything new to add. Finished things join My experiences, and the
-suggestions update.
+NEXT_PUBLIC_DEMO=1 at build time shows SAMPLE lines and AI placeholders.
+The live site runs with it off, and there are no dead buttons.
 
-## Finding resources
-
-This happens outside the app:
-
-1. AI research and tips from people, including TikTok, give us leads
-2. Each lead is checked against the official page: link, deadline, cost
-   and who can apply
-3. I approve it before it goes in
-
-A tip that can't be confirmed on an official page doesn't go in.
+AI placeholders: lib/ai/ has organizeExperiences(text) and
+explainFit(profile, move). Both return fixed sample data. "Type it" and
+"Add a resume" show the sample with a "Demo, not real AI" label, then a
+confirm screen where the student can edit.
 
 ## Look
 
-White background with a true, medium blue as the one accent color. Not
-light blue, cyan or turquoise. Clean, with clear type and real cards. Built
-for phones first, with a roomier layout for laptops and Chromebooks.
+An older student from your school marked up the official handbook and handed
+it to you.
 
-## Data
+- White background, near-black text, and one accent: highlighter yellow,
+  used only on insider lines, like a stroke behind the words
+- Headings in Bricolage Grotesque, body in Public Sans, with a big size
+  difference. Left-aligned
+- Separate things with space, thin lines and type size, not cards.
+  Different sections have different layouts
+- Small corner radius, almost no shadows, nothing that looks like default
+  shadcn/ui
+- No gradients, purple, glass, blobs, emojis, sparkles, icons in circles,
+  three-card rows, pill badges everywhere, fake stats, progress rings,
+  confetti or fade-ins
 
-data/content.json holds majors, experiences and resources, linked by ID.
-The majors are a SAMPLE list until we load a real dataset.
+Writing: short and plain, like a smart older cousin. No "unlock",
+"empower", "journey", "elevate" or "not just X but Y". Buttons say what
+they do.
 
-data/schools.json is room for a later library of public college data. The
-app doesn't use it yet.
+## Devices and saving
 
-## Saving
-
-localStorage, plus a progress link with choice IDs only, stored after the
-# in the URL. No personal text in the link. Opening a link asks before it
-replaces what is on the device.
+- Phone: one column. From 1024px: two columns, with the insider lines and
+  Start here both visible on a 1366x768 laptop without scrolling
+- Works with keyboard and touch, readable contrast, light enough for a slow
+  Chromebook
+- Saved in localStorage and checked on load. "Save my progress" makes a
+  link with choice IDs only, after the #. No typed text in it
+- "Delete my info" clears everything
+- My name, and the name of any teacher or high school, never appear in the
+  app. Colleges and programs are fine
 
 ## Later
 
-- AI onboarding: students type bullet points or add a resume, and AI
-  organizes what they did. It never writes for them or invents anything
-  - Plain code reads the PDF or Word file on their device and removes the
-    emails and phone numbers it finds. The file is never uploaded or saved
+- Real AI: students type bullet points or add a resume, and AI organizes
+  what they did. It never writes for them or invents anything
+  - Plain code reads the file on their device and removes the emails and
+    phone numbers it finds. The file is never uploaded or saved
   - A server step sends the text to Claude, with the key kept private.
     Gemini's API terms don't allow apps for people under 18
-  - They edit and confirm the list before anything is saved
   - Needs first: 13 or older, a clear "AI reads this" note, text and
     request limits, a spending cap, a privacy page, and a review by someone
     who knows child privacy law. Made-up resumes only until then
-  - If AI fails, tapping still works
-- AI suggestions based on the student's whole profile, chosen only from
-  resources I approved
-- A real dataset of college majors
+- A real dataset of college majors, and of schools (data/schools.json)
 - A scheduled job that rechecks official pages and only sends me what is
   new or looks wrong
+- Sharing "What do you wish you knew" answers, once there is a safe way
 - Accounts and reminders
