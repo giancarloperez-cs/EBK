@@ -1,0 +1,262 @@
+{
+  "experiences": [
+    {
+      "id": "cared-for-family",
+      "label": "SAMPLE: Took care of a family member",
+      "trackIds": [
+        "care"
+      ]
+    },
+    {
+      "id": "translated",
+      "label": "SAMPLE: Translated for someone",
+      "trackIds": [
+        "care",
+        "business"
+      ]
+    },
+    {
+      "id": "tutored",
+      "label": "SAMPLE: Helped someone learn something",
+      "trackIds": [
+        "care"
+      ]
+    },
+    {
+      "id": "volunteered",
+      "label": "SAMPLE: Volunteered in my community",
+      "trackIds": [
+        "care"
+      ]
+    },
+    {
+      "id": "fixed-device",
+      "label": "SAMPLE: Fixed a phone or computer",
+      "trackIds": [
+        "tech"
+      ]
+    },
+    {
+      "id": "built-something",
+      "label": "SAMPLE: Built a website, app or game",
+      "trackIds": [
+        "tech"
+      ]
+    },
+    {
+      "id": "made-videos",
+      "label": "SAMPLE: Made videos or designs",
+      "trackIds": [
+        "tech",
+        "business"
+      ]
+    },
+    {
+      "id": "worked-job",
+      "label": "SAMPLE: Worked a job",
+      "trackIds": [
+        "business"
+      ]
+    },
+    {
+      "id": "sold-something",
+      "label": "SAMPLE: Sold something I made or found",
+      "trackIds": [
+        "business"
+      ]
+    },
+    {
+      "id": "ran-event",
+      "label": "SAMPLE: Helped run a club, team or event",
+      "trackIds": [
+        "business",
+        "care"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "care",
+      "name": "SAMPLE: Health and helping people",
+      "description": "SAMPLE: Work where you look after, teach or support others."
+    },
+    {
+      "id": "tech",
+      "name": "SAMPLE: Tech and building",
+      "description": "SAMPLE: Work where you make things or fix how they run."
+    },
+    {
+      "id": "business",
+      "name": "SAMPLE: Business and organizing",
+      "description": "SAMPLE: Work where you sell, plan or keep things moving."
+    }
+  ],
+  "moves": [
+    {
+      "id": "care-talk",
+      "trackId": "care",
+      "title": "SAMPLE: Ask someone in a helping job three questions",
+      "why": "SAMPLE: Hearing about a real workday helps you decide if it fits.",
+      "firstStep": "SAMPLE: Write down one person you could ask.",
+      "timeNeeded": "SAMPLE: 20 minutes",
+      "grades": [
+        "9",
+        "10",
+        "11",
+        "12",
+        "college"
+      ],
+      "needs": [],
+      "deadline": null,
+      "lastChecked": "2026-12-27"
+    },
+    {
+      "id": "care-shadow",
+      "trackId": "care",
+      "title": "SAMPLE: Spend a day watching someone at work",
+      "why": "SAMPLE: Seeing the job up close tells you more than reading about it.",
+      "firstStep": "SAMPLE: Ask one adult you know if you could visit their work.",
+      "timeNeeded": "SAMPLE: 1 day",
+      "grades": [
+        "11",
+        "12",
+        "college"
+      ],
+      "needs": [
+        "rides",
+        "time"
+      ],
+      "deadline": "2027-05-15",
+      "lastChecked": "2026-12-27"
+    },
+    {
+      "id": "care-story",
+      "trackId": "care",
+      "title": "SAMPLE: Write down how you have helped someone",
+      "why": "SAMPLE: These notes can be used later in applications and interviews.",
+      "firstStep": "SAMPLE: Write two sentences about one time you helped.",
+      "timeNeeded": "SAMPLE: 15 minutes",
+      "grades": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "needs": [],
+      "deadline": null,
+      "lastChecked": "2026-12-27"
+    },
+    {
+      "id": "tech-page",
+      "trackId": "tech",
+      "title": "SAMPLE: Make a one-page list of things you built or fixed",
+      "why": "SAMPLE: It gives you something to show, not just talk about.",
+      "firstStep": "SAMPLE: List three things you built or fixed.",
+      "timeNeeded": "SAMPLE: 30 minutes",
+      "grades": [
+        "9",
+        "10",
+        "11",
+        "12",
+        "college"
+      ],
+      "needs": [],
+      "deadline": null,
+      "lastChecked": "2026-12-27"
+    },
+    {
+      "id": "tech-class",
+      "trackId": "tech",
+      "title": "SAMPLE: Ask about a computer class at your school",
+      "why": "SAMPLE: Some classes fill up or need a sign-up ahead of time.",
+      "firstStep": "SAMPLE: Ask a teacher or counselor which classes are open.",
+      "timeNeeded": "SAMPLE: 15 minutes",
+      "grades": [
+        "9",
+        "10",
+        "11"
+      ],
+      "needs": [],
+      "deadline": "2027-03-01",
+      "lastChecked": "2026-12-27"
+    },
+    {
+      "id": "tech-parts",
+      "trackId": "tech",
+      "title": "SAMPLE: Buy a small kit and build something with it",
+      "why": "SAMPLE: Finishing a project shows you can learn on your own.",
+      "firstStep": "SAMPLE: Pick one thing you would like to build.",
+      "timeNeeded": "SAMPLE: A weekend",
+      "grades": [
+        "9",
+        "10",
+        "11",
+        "12",
+        "college"
+      ],
+      "needs": [
+        "money",
+        "time"
+      ],
+      "deadline": null,
+      "lastChecked": "2026-12-27"
+    },
+    {
+      "id": "business-resume",
+      "trackId": "business",
+      "title": "SAMPLE: Turn what you have done into three resume lines",
+      "why": "SAMPLE: Everyday work counts, but only if people can read about it.",
+      "firstStep": "SAMPLE: Write one line that starts with a verb, like \"Sold\" or \"Planned\".",
+      "timeNeeded": "SAMPLE: 25 minutes",
+      "grades": [
+        "9",
+        "10",
+        "11",
+        "12",
+        "college"
+      ],
+      "needs": [],
+      "deadline": null,
+      "lastChecked": "2026-12-27"
+    },
+    {
+      "id": "business-overnight",
+      "trackId": "business",
+      "title": "SAMPLE: Join a weekend event away from home",
+      "why": "SAMPLE: You meet people who can answer questions later.",
+      "firstStep": "SAMPLE: Talk with your family about whether a weekend away could work.",
+      "timeNeeded": "SAMPLE: 2 days",
+      "grades": [
+        "10",
+        "11",
+        "12",
+        "college"
+      ],
+      "needs": [
+        "money",
+        "rides",
+        "family"
+      ],
+      "deadline": null,
+      "lastChecked": "2026-12-27"
+    },
+    {
+      "id": "business-expired",
+      "trackId": "business",
+      "title": "SAMPLE: Sign up for a workshop (date already passed)",
+      "why": "SAMPLE: This one shows that expired moves never appear.",
+      "firstStep": "SAMPLE: Nothing to do. This move should stay hidden.",
+      "timeNeeded": "SAMPLE: 1 hour",
+      "grades": [
+        "9",
+        "10",
+        "11",
+        "12",
+        "college"
+      ],
+      "needs": [],
+      "deadline": "2026-01-15",
+      "lastChecked": "2026-12-27"
+    }
+  ]
+}
