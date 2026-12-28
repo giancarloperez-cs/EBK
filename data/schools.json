@@ -1,0 +1,13 @@
+{
+  "schools": [
+    {
+      "id": "sample-school",
+      "tag": "SAMPLE",
+      "name": "SAMPLE: school name goes here",
+      "group": "SAMPLE: Ivy, UC or other",
+      "values": ["SAMPLE: what the school says it values goes here"],
+      "sourceUrl": null,
+      "lastChecked": null
+    }
+  ]
+}
