@@ -1,77 +1,84 @@
 # PROJECT SPEC
 
-EBK gives students the cultural capital that connected kids already
-hear at home: the unwritten rules of college and careers. They pick a
-goal, tap in what they already do, watch their strengths and gaps fill
-in, and get one next move. Mobile first. No login, database or AI.
+EBK gives students the resources and know-how that connected kids already
+get at home. A short onboarding learns who they are. After that, a
+dashboard shows their experiences, real things they could do next, and
+what they have decided to do. Mobile first. Everyone here is aiming for
+college.
+
+This is a prototype: no login, no database, and no AI inside the app.
 
 The student does the work. We never write it for them.
 
 ## Screens
 
-1. Start: one sentence and a Start button
-2. Goal: pick a major. "Not sure yet" is a real choice. Everyone here is
-   aiming for college
-3. Main: students tap what they already do, the four areas fill in live,
-   and the next move card sits at the bottom. It asks for their grade
-   before showing the first move. It asks about classes and what gets in
-   the way (money, rides, time, family) only when a move needs it
+1. Onboarding, kept short: major ("Not sure yet" is a real choice), grade,
+   and tapping what they already do
+2. Dashboard, the home screen from then on:
+   - My experiences: a list they can add to and edit
+   - My plan: what they said yes to, with its status and deadline
+   - Possible next moves: one highlighted pick, then the full list, which
+     can be filtered by type
+3. Resource page: what it is, how it fits them, pros and cons, cost, time
+   needed, who can apply, deadline, official link and last-checked date.
+   Buttons: "I want to do this" and "Not for me"
 
-Tapping the card opens the full move: which gap it fills, the insider
-line, why it matters, first step, time needed, deadline if any,
-last-checked date. Buttons: "Did it", "Stuck", "Not for me".
+## Resources
 
-"Stuck" keeps the move and shows a smaller step. "Did it" and
-"Not for me" are saved separately and load a new move. "Did it" can raise
-an area from "Not yet" to "Started", never to "Strong".
+Types: programs, scholarships, free classes, help paying for things (such
+as AP exam fees), and self-study (such as studying for an AP exam alone).
 
-## Profile
+Every resource has pros and cons, so students can decide for themselves.
+It can also have an insider tip. Tips are supplied by hand, never made up,
+and nothing shows when there isn't one.
 
-There are no tracks or paths. Everyone gets the same profile, with four
-areas:
+## Fit
 
-1. Depth in one thing: sticking with something, not doing many things
-2. Something real to show
-3. Helping others
-4. An adult who can vouch for you
+Fit is a suggestion, not a gate. Simple rules in lib/fit.ts compare each
+resource with the student's major, grade and experiences, sort the list,
+and say why in plain words. A poor match moves down the list and says what
+to check, but it stays visible and they can still go for it. Only expired
+resources, and ones they marked "Not for me", leave the list. "Not for
+me" can be undone.
 
-Each area is "Not yet", "Started" or "Strong". The weakest areas are the
-gaps. We never show an overall score or the odds of getting in.
+We never show a score or the odds of getting in.
 
-Grades are already on the student's record, so they are never scored and
-never a gap. Grade level and classes are only used to check if a move
-fits.
+## Check-ins
 
-## Moves
+When a student comes back, the dashboard asks about one thing in their
+plan: "Still on it", "Done" or "Dropped it". Then it asks if they have
+anything new to add. Finished things join My experiences, and the
+suggestions update.
 
-Every move fills at least one gap and strengthens the student's
-application. Every move needs an insider line with two parts:
+## Finding resources
 
-- the unwritten rule behind the move
-- why nobody tells you
+This happens outside the app:
 
-The insider lines are supplied by hand, never made up. A move without one
-doesn't go in.
+1. AI research and tips from people, including TikTok, give us leads
+2. Each lead is checked against the official page: link, deadline, cost
+   and who can apply
+3. I approve it before it goes in
+
+A tip that can't be confirmed on an official page doesn't go in.
+
+## Look
+
+White background with a true, medium blue as the one accent color. Not
+light blue, cyan or turquoise. Clean, with clear type and real cards.
 
 ## Data
 
-data/content.json links goals, experiences, areas and moves by ID.
+data/content.json holds majors, experiences and resources, linked by ID.
 
-data/schools.json is room for a later library of public college data
-(Ivies, UCs and others): what each school says it values, with its source
-and last-checked date. Plain lookups, no LLM. For now it holds one school
-labeled SAMPLE, and the app doesn't use it yet.
-
-## Logic
-
-lib/profile.ts turns taps and finished moves into the four areas.
-
-lib/recommend.ts removes moves that have no insider line, or are expired,
-wrong grade, missing a needed class, done, rejected or blocked. It ranks
-the rest by the student's biggest gap, then their goal, and returns a
-reason.
+data/schools.json is room for a later library of public college data. The
+app doesn't use it yet.
 
 ## Saving
 
 localStorage, plus a progress link with choice IDs only, stored after the
 # in the URL. No personal text in the link.
+
+## Later
+
+Accounts, reminders, typed or resume input, and AI suggestions based on
+the student's profile.
