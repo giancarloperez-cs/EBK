@@ -13,12 +13,15 @@ The student does the work. We never write it for them.
 ## Screens
 
 1. Onboarding, kept short: major ("Not sure yet" is a real choice), grade,
-   and tapping what they already do
+   and tapping what they already do from a grouped list with a search box.
+   The list includes things students don't think count, such as caring for
+   family, translating and church
 2. Dashboard, the home screen from then on:
-   - My experiences: a list they can add to and edit
+   - Start here: one move, with its first step
+   - See more: every other move, which can be filtered by type
    - My plan: what they said yes to, with its status and deadline
-   - Possible next moves: one highlighted pick, then the full list, which
-     can be filtered by type
+   - My experiences: a list they can add to and edit
+   - Save my progress: makes their progress link
 3. Resource page: what it is, how it fits them, pros and cons, cost, time
    needed, who can apply, deadline, official link and last-checked date.
    Buttons: "I want to do this" and "Not for me"
@@ -40,6 +43,9 @@ and say why in plain words. A poor match moves down the list and says what
 to check, but it stays visible and they can still go for it. Only expired
 resources, and ones they marked "Not for me", leave the list. "Not for
 me" can be undone.
+
+Start here shows the best move that is free, isn't marked "Check first" and
+opens within 60 days. If nothing passes, it shows the first in the list.
 
 We never show a score or the odds of getting in.
 
@@ -64,11 +70,13 @@ A tip that can't be confirmed on an official page doesn't go in.
 ## Look
 
 White background with a true, medium blue as the one accent color. Not
-light blue, cyan or turquoise. Clean, with clear type and real cards.
+light blue, cyan or turquoise. Clean, with clear type and real cards. Built
+for phones first, with a roomier layout for laptops and Chromebooks.
 
 ## Data
 
 data/content.json holds majors, experiences and resources, linked by ID.
+The majors are a SAMPLE list until we load a real dataset.
 
 data/schools.json is room for a later library of public college data. The
 app doesn't use it yet.
@@ -76,14 +84,25 @@ app doesn't use it yet.
 ## Saving
 
 localStorage, plus a progress link with choice IDs only, stored after the
-# in the URL. No personal text in the link.
+# in the URL. No personal text in the link. Opening a link asks before it
+replaces what is on the device.
 
 ## Later
 
-- Fast onboarding: students type bullet points or add a resume, AI pulls
-  out their experiences, and they confirm the list before it's saved
-- A much longer list of experiences to tap, so nobody gets stuck thinking
-- AI suggestions based on the student's whole profile
+- AI onboarding: students type bullet points or add a resume, and AI
+  organizes what they did. It never writes for them or invents anything
+  - Plain code reads the PDF or Word file on their device and removes the
+    emails and phone numbers it finds. The file is never uploaded or saved
+  - A server step sends the text to Claude, with the key kept private.
+    Gemini's API terms don't allow apps for people under 18
+  - They edit and confirm the list before anything is saved
+  - Needs first: 13 or older, a clear "AI reads this" note, text and
+    request limits, a spending cap, a privacy page, and a review by someone
+    who knows child privacy law. Made-up resumes only until then
+  - If AI fails, tapping still works
+- AI suggestions based on the student's whole profile, chosen only from
+  resources I approved
+- A real dataset of college majors
 - A scheduled job that rechecks official pages and only sends me what is
   new or looks wrong
 - Accounts and reminders
