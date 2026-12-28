@@ -9,7 +9,10 @@ export type Progress = {
   step: Step;
   majorId: string | null;
   grade: Grade | null;
+  schoolTypeIds: string[];
   experienceIds: string[];
+  yearIds: string[];
+  blockerIds: string[];
   plan: PlanItem[];
   rejectedIds: string[];
   lastCheckIn: string | null;
@@ -19,7 +22,10 @@ export const EMPTY_PROGRESS: Progress = {
   step: "major",
   majorId: null,
   grade: null,
+  schoolTypeIds: [],
   experienceIds: [],
+  yearIds: [],
+  blockerIds: [],
   plan: [],
   rejectedIds: [],
   lastCheckIn: null,
@@ -28,7 +34,7 @@ export const EMPTY_PROGRESS: Progress = {
 export const GRADES: Grade[] = ["9", "10", "11", "12"];
 
 // The number changes when the saved format does, so old data is ignored.
-const KEY = "ebk-progress-3";
+const KEY = "ebk-progress-4";
 const listeners = new Set<() => void>();
 let current: Progress | null = null;
 
@@ -42,7 +48,7 @@ function planList(value: unknown): PlanItem[] {
     (item) =>
       typeof item?.id === "string" &&
       typeof item.checkedOn === "string" &&
-      (item.status === "doing" || item.status === "done"),
+      ["todo", "doing", "done"].includes(item.status),
   );
 }
 
@@ -54,7 +60,10 @@ function read(): Progress {
       step: STEPS.find((s) => s === saved.step) ?? "major",
       majorId: typeof saved.majorId === "string" ? saved.majorId : null,
       grade: GRADES.find((g) => g === saved.grade) ?? null,
+      schoolTypeIds: textList(saved.schoolTypeIds),
       experienceIds: textList(saved.experienceIds),
+      yearIds: textList(saved.yearIds),
+      blockerIds: textList(saved.blockerIds),
       plan: planList(saved.plan),
       rejectedIds: textList(saved.rejectedIds),
       lastCheckIn: typeof saved.lastCheckIn === "string" ? saved.lastCheckIn : null,

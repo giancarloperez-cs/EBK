@@ -1,6 +1,6 @@
 "use client";
 
-import { Dashboard } from "@/components/dashboard";
+import { HomeScreen } from "@/components/home/home-screen";
 import { Onboarding } from "@/components/onboarding";
 import { OpenProgress } from "@/components/open-progress";
 import { useProgress } from "@/lib/progress";
@@ -18,5 +18,5 @@ export function Home() {
   }
   const student = toStudent(progress);
   if (progress.step !== "done" || !student) return <Onboarding progress={progress} />;
-  return <Dashboard progress={progress} student={student} />;
+  return <HomeScreen progress={progress} student={student} />;
 }

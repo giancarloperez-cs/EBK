@@ -36,7 +36,7 @@ export function Onboarding({ progress }: { progress: Progress }) {
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pt-4 md:max-w-5xl md:px-8">
       <div className="flex h-11 items-center justify-between">
         {step === "major" ? (
-          <span className="text-xl font-bold text-primary">EBK</span>
+          <span className="font-heading text-xl font-extrabold">EBK</span>
         ) : (
           <Button
             variant="ghost"

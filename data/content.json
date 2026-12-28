@@ -54,271 +54,555 @@
       "name": "Not sure yet"
     }
   ],
+  "schoolTypes": [
+    {
+      "id": "uc",
+      "name": "UC"
+    },
+    {
+      "id": "csu",
+      "name": "Cal State"
+    },
+    {
+      "id": "private",
+      "name": "Private or Ivy"
+    },
+    {
+      "id": "community",
+      "name": "Community college"
+    },
+    {
+      "id": "not-sure",
+      "name": "Not sure yet"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "works",
+      "label": "I work after school or in the summer"
+    },
+    {
+      "id": "siblings",
+      "label": "I watch my siblings"
+    },
+    {
+      "id": "no-ride",
+      "label": "I have no ride"
+    },
+    {
+      "id": "no-fees",
+      "label": "I can’t pay fees"
+    },
+    {
+      "id": "no-laptop",
+      "label": "I don’t have a laptop"
+    },
+    {
+      "id": "no-adult",
+      "label": "I have no one to ask"
+    }
+  ],
+  "insiderLines": [
+    {
+      "id": "family-and-work",
+      "sample": false,
+      "text": "Taking care of family and working a job go in the activities section. Don’t leave them off because you think they don’t count.",
+      "mark": "Taking care of family and working a job go in the activities section.",
+      "grades": [],
+      "schoolTypeIds": [],
+      "experienceIds": [
+        "cared-for-family",
+        "watched-kids",
+        "worked-job",
+        "odd-jobs",
+        "helped-pay",
+        "family-business"
+      ],
+      "moveIds": [],
+      "sourceName": "UC application guide",
+      "sourceUrl": "https://admission.universityofcalifornia.edu/counselors/_files/documents/presenting-yourself-on-the-uc-application-first-year.pdf",
+      "dateChecked": "2026-12-27"
+    },
+    {
+      "id": "uc-letters",
+      "sample": false,
+      "text": "Letters work differently at UCs. UC Davis says it won’t review letters sent with your application. Check each campus before you ask for one.",
+      "mark": "UC Davis says it won’t review letters sent with your application.",
+      "grades": [],
+      "schoolTypeIds": [
+        "uc"
+      ],
+      "experienceIds": [],
+      "moveIds": [],
+      "sourceName": "UC Davis",
+      "sourceUrl": "https://www.ucdavis.edu/admissions/undergraduate/first-year/application-tips",
+      "dateChecked": "2026-12-27"
+    },
+    {
+      "id": "sample-1",
+      "sample": true,
+      "text": "SAMPLE. Your line for 9th and 10th graders goes here. This is only as long as a real one might be.",
+      "mark": "SAMPLE.",
+      "grades": [
+        "9",
+        "10"
+      ],
+      "schoolTypeIds": [],
+      "experienceIds": [],
+      "moveIds": [],
+      "sourceName": null,
+      "sourceUrl": null,
+      "dateChecked": null
+    },
+    {
+      "id": "sample-2",
+      "sample": true,
+      "text": "SAMPLE. Your line for Cal State applicants goes here. This is only as long as a real one might be.",
+      "mark": "SAMPLE.",
+      "grades": [],
+      "schoolTypeIds": [
+        "csu"
+      ],
+      "experienceIds": [],
+      "moveIds": [],
+      "sourceName": null,
+      "sourceUrl": null,
+      "dateChecked": null
+    },
+    {
+      "id": "sample-3",
+      "sample": true,
+      "text": "SAMPLE. Your line for community college students goes here. This is only as long as a real one might be.",
+      "mark": "SAMPLE.",
+      "grades": [],
+      "schoolTypeIds": [
+        "community"
+      ],
+      "experienceIds": [],
+      "moveIds": [],
+      "sourceName": null,
+      "sourceUrl": null,
+      "dateChecked": null
+    },
+    {
+      "id": "sample-4",
+      "sample": true,
+      "text": "SAMPLE. Your line for everyone goes here. This is only as long as a real one might be.",
+      "mark": "SAMPLE.",
+      "grades": [],
+      "schoolTypeIds": [],
+      "experienceIds": [],
+      "moveIds": [],
+      "sourceName": null,
+      "sourceUrl": null,
+      "dateChecked": null
+    }
+  ],
   "experiences": [
     {
       "id": "cared-for-family",
       "label": "Took care of a family member",
       "group": "Family and home",
-      "searchWords": "grandparent sick disabled caregiver"
+      "searchWords": "grandparent sick disabled caregiver",
+      "areas": [
+        "help"
+      ],
+      "adult": null
     },
     {
       "id": "watched-kids",
       "label": "Watched younger siblings or cousins",
       "group": "Family and home",
-      "searchWords": "babysit brother sister kids"
+      "searchWords": "babysit brother sister kids",
+      "areas": [
+        "help"
+      ],
+      "adult": null
     },
     {
       "id": "translated",
       "label": "Translated for someone",
       "group": "Family and home",
-      "searchWords": "interpret language spanish parents"
+      "searchWords": "interpret language spanish parents",
+      "areas": [
+        "help"
+      ],
+      "adult": null
     },
     {
       "id": "handled-paperwork",
       "label": "Helped family with forms, bills or appointments",
       "group": "Family and home",
-      "searchWords": "paperwork doctor mail taxes"
+      "searchWords": "paperwork doctor mail taxes",
+      "areas": [
+        "help"
+      ],
+      "adult": null
     },
     {
       "id": "cooked",
       "label": "Cooked for my family",
       "group": "Family and home",
-      "searchWords": "food meals kitchen"
+      "searchWords": "food meals kitchen",
+      "areas": [
+        "help"
+      ],
+      "adult": null
     },
     {
       "id": "cared-for-animals",
       "label": "Took care of animals or a garden",
       "group": "Family and home",
-      "searchWords": "pets dog plants farm"
+      "searchWords": "pets dog plants farm",
+      "areas": [],
+      "adult": null
     },
     {
       "id": "worked-job",
       "label": "Worked a job",
       "group": "Work and money",
-      "searchWords": "cashier restaurant store paid"
+      "searchWords": "cashier restaurant store paid",
+      "areas": [],
+      "adult": "your boss"
     },
     {
       "id": "family-business",
       "label": "Helped with a family business",
       "group": "Work and money",
-      "searchWords": "shop truck stand parents"
+      "searchWords": "shop truck stand parents",
+      "areas": [],
+      "adult": null
     },
     {
       "id": "odd-jobs",
       "label": "Got paid for babysitting, cleaning or yard work",
       "group": "Work and money",
-      "searchWords": "side hustle lawn"
+      "searchWords": "side hustle lawn",
+      "areas": [],
+      "adult": "someone who paid you"
     },
     {
       "id": "sold-something",
       "label": "Sold something I made or found",
       "group": "Work and money",
-      "searchWords": "resell sneakers business online"
+      "searchWords": "resell sneakers business online",
+      "areas": [
+        "show"
+      ],
+      "adult": null
     },
     {
       "id": "helped-pay",
       "label": "Earned money to help at home",
       "group": "Work and money",
-      "searchWords": "bills rent family"
+      "searchWords": "bills rent family",
+      "areas": [
+        "help"
+      ],
+      "adult": null
     },
     {
       "id": "fixed-device",
       "label": "Fixed a phone or computer",
       "group": "Fixing and making",
-      "searchWords": "tech repair screen laptop"
+      "searchWords": "tech repair screen laptop",
+      "areas": [],
+      "adult": null
     },
     {
       "id": "fixed-house",
       "label": "Fixed things around the house",
       "group": "Fixing and making",
-      "searchWords": "repair plumbing paint tools"
+      "searchWords": "repair plumbing paint tools",
+      "areas": [],
+      "adult": null
     },
     {
       "id": "worked-on-cars",
       "label": "Worked on a car or bike",
       "group": "Fixing and making",
-      "searchWords": "repair mechanic engine"
+      "searchWords": "repair mechanic engine",
+      "areas": [
+        "show"
+      ],
+      "adult": null
     },
     {
       "id": "built-something",
       "label": "Built a website, app or game",
       "group": "Fixing and making",
-      "searchWords": "code coding roblox minecraft program"
+      "searchWords": "code coding roblox minecraft program",
+      "areas": [
+        "show"
+      ],
+      "adult": null
     },
     {
       "id": "made-videos",
       "label": "Made videos or designs",
       "group": "Fixing and making",
-      "searchWords": "edit youtube tiktok graphic"
+      "searchWords": "edit youtube tiktok graphic",
+      "areas": [
+        "show"
+      ],
+      "adult": null
     },
     {
       "id": "made-art",
       "label": "Drew, painted or took photos",
       "group": "Fixing and making",
-      "searchWords": "art drawing photography"
+      "searchWords": "art drawing photography",
+      "areas": [
+        "show"
+      ],
+      "adult": null
     },
     {
       "id": "made-music",
       "label": "Played, sang or made music",
       "group": "Fixing and making",
-      "searchWords": "instrument band beats choir"
+      "searchWords": "instrument band beats choir",
+      "areas": [
+        "show"
+      ],
+      "adult": null
     },
     {
       "id": "hair-or-clothes",
       "label": "Did hair, makeup or sewing",
       "group": "Fixing and making",
-      "searchWords": "braids nails fashion clothes"
+      "searchWords": "braids nails fashion clothes",
+      "areas": [
+        "show"
+      ],
+      "adult": null
     },
     {
       "id": "wrote",
       "label": "Wrote stories, poems or a blog",
       "group": "Fixing and making",
-      "searchWords": "writing fanfiction journalism"
+      "searchWords": "writing fanfiction journalism",
+      "areas": [
+        "show"
+      ],
+      "adult": null
     },
     {
       "id": "gaming-team",
       "label": "Played on a gaming team",
       "group": "Games, sports and teams",
-      "searchWords": "esports video games fortnite valorant league"
+      "searchWords": "esports video games fortnite valorant league",
+      "areas": [],
+      "adult": null
     },
     {
       "id": "ran-server",
       "label": "Ran a Discord, server or group chat",
       "group": "Games, sports and teams",
-      "searchWords": "moderator online community gaming"
+      "searchWords": "moderator online community gaming",
+      "areas": [
+        "show"
+      ],
+      "adult": null
     },
     {
       "id": "played-sport",
       "label": "Played a sport",
       "group": "Games, sports and teams",
-      "searchWords": "soccer basketball football athlete"
+      "searchWords": "soccer basketball football athlete",
+      "areas": [],
+      "adult": "your coach"
     },
     {
       "id": "coached",
       "label": "Coached or reffed",
       "group": "Games, sports and teams",
-      "searchWords": "referee sports train"
+      "searchWords": "referee sports train",
+      "areas": [
+        "help"
+      ],
+      "adult": "the head coach"
     },
     {
       "id": "performed",
       "label": "Danced or acted",
       "group": "Games, sports and teams",
-      "searchWords": "dance theater drama play cheer"
+      "searchWords": "dance theater drama play cheer",
+      "areas": [
+        "show"
+      ],
+      "adult": "your director"
     },
     {
       "id": "ran-event",
       "label": "Helped run a club, team or event",
       "group": "Games, sports and teams",
-      "searchWords": "leader captain president organize"
+      "searchWords": "leader captain president organize",
+      "areas": [
+        "show"
+      ],
+      "adult": "the club adviser"
     },
     {
       "id": "volunteered",
       "label": "Volunteered in my community",
       "group": "Church and community",
-      "searchWords": "service hours charity"
+      "searchWords": "service hours charity",
+      "areas": [
+        "help"
+      ],
+      "adult": "whoever ran the volunteering"
     },
     {
       "id": "helped-worship",
       "label": "Helped at church, mosque or temple",
       "group": "Church and community",
-      "searchWords": "religion faith usher synagogue"
+      "searchWords": "religion faith usher synagogue",
+      "areas": [
+        "help"
+      ],
+      "adult": "a leader at your place of worship"
     },
     {
       "id": "youth-group",
       "label": "Went to a youth group",
       "group": "Church and community",
-      "searchWords": "church religion faith club"
+      "searchWords": "church religion faith club",
+      "areas": [],
+      "adult": "your youth leader"
     },
     {
       "id": "taught-kids",
       "label": "Taught or led younger kids",
       "group": "Church and community",
-      "searchWords": "sunday school church camp"
+      "searchWords": "sunday school church camp",
+      "areas": [
+        "help"
+      ],
+      "adult": "whoever you taught with"
     },
     {
       "id": "gave-food",
       "label": "Collected or gave out food or clothes",
       "group": "Church and community",
-      "searchWords": "pantry drive donate church"
+      "searchWords": "pantry drive donate church",
+      "areas": [
+        "help"
+      ],
+      "adult": "whoever ran it"
     },
     {
       "id": "helped-neighbor",
       "label": "Helped a neighbor",
       "group": "Church and community",
-      "searchWords": "elderly errands groceries"
+      "searchWords": "elderly errands groceries",
+      "areas": [
+        "help"
+      ],
+      "adult": "your neighbor"
     },
     {
       "id": "spoke-up",
       "label": "Spoke up about something that mattered",
       "group": "Church and community",
-      "searchWords": "protest activism petition"
+      "searchWords": "protest activism petition",
+      "areas": [],
+      "adult": null
     },
     {
       "id": "kept-tradition",
       "label": "Took part in a cultural tradition",
       "group": "Church and community",
-      "searchWords": "folklorico powwow heritage quinceañera"
+      "searchWords": "folklorico powwow heritage quinceañera",
+      "areas": [
+        "show"
+      ],
+      "adult": null
     },
     {
       "id": "tutored",
       "label": "Helped someone learn something",
       "group": "School and learning",
-      "searchWords": "tutor teach homework"
+      "searchWords": "tutor teach homework",
+      "areas": [
+        "help"
+      ],
+      "adult": null
     },
     {
       "id": "taught-myself",
       "label": "Taught myself a skill",
       "group": "School and learning",
-      "searchWords": "online youtube learn"
+      "searchWords": "online youtube learn",
+      "areas": [],
+      "adult": null
     },
     {
       "id": "science-project",
       "label": "Did a science or research project",
       "group": "School and learning",
-      "searchWords": "fair experiment lab"
+      "searchWords": "fair experiment lab",
+      "areas": [
+        "show"
+      ],
+      "adult": "your science teacher"
     },
     {
       "id": "hard-class",
       "label": "Took an honors, AP or college class",
       "group": "School and learning",
-      "searchWords": "advanced dual enrollment"
+      "searchWords": "advanced dual enrollment",
+      "areas": [],
+      "adult": "that teacher"
     },
     {
       "id": "welcomed-student",
       "label": "Helped a new student fit in",
       "group": "School and learning",
-      "searchWords": "friend mentor"
+      "searchWords": "friend mentor",
+      "areas": [
+        "help"
+      ],
+      "adult": null
     },
     {
       "id": "student-government",
       "label": "Joined student government",
       "group": "School and learning",
-      "searchWords": "council president class asb"
+      "searchWords": "council president class asb",
+      "areas": [
+        "help"
+      ],
+      "adult": "your adviser"
     }
   ],
-  "resources": [
+  "moves": [
     {
       "id": "la-hip",
       "type": "program",
-      "name": "LA-HIP research internship, Children's Hospital LA",
+      "name": "LA-HIP research internship, Children’s Hospital LA",
       "summary": "A yearlong internship that puts you in a real research lab the summer before senior year, with college counseling and SAT prep.",
-      "firstStep": "Ask a science or math teacher, or your counselor, if they'll write your recommendation letter.",
+      "firstStep": "Ask a science or math teacher, or your counselor, if they’ll write your recommendation letter.",
+      "smallerStep": "Pick one teacher or counselor you’d ask for the letter. That’s it for today.",
       "pros": [
-        "Seven weeks of hands-on lab research with a mentor",
-        "Includes college counseling and SAT prep classes"
+        "Pays a stipend, plus a Metro card and meals",
+        "Seven weeks of real lab research, with college counseling after"
       ],
       "cons": [
         "Full time in summer, about 9 to 5 on weekdays",
-        "You can't do any other summer program"
+        "You can’t do any other summer program"
       ],
-      "cost": "The official page doesn't list a fee. Ask before you apply.",
-      "isFree": false,
+      "cost": "The page lists no cost. It pays a stipend and gives you a Metro card and hospital cafeteria meals.",
+      "costShort": "Pays a stipend",
+      "costsMoney": false,
       "timeNeeded": "Seven weeks full time in summer, plus college counseling through senior year",
       "whoCanApply": "Current juniors at a public high school in Los Angeles County who can legally work in California",
-      "limitedTo": null,
+      "onlyFor": null,
+      "ask": null,
       "grades": [
         "11"
       ],
+      "schoolTypeIds": [],
       "majorIds": [
         "health",
         "biology"
@@ -328,37 +612,53 @@
         "volunteered",
         "science-project"
       ],
+      "builds": {
+        "depth": "a full year on one thing",
+        "show": "real lab research",
+        "adult": "a scientist who has seen you work"
+      },
+      "blockedBy": [
+        "works",
+        "siblings",
+        "no-adult"
+      ],
       "opensOn": null,
-      "deadline": "2027-02-01",
-      "dateNote": "Closes at 8 a.m. Recommendation letters are due February 8.",
+      "closesOn": "2027-02-01",
+      "closesTime": "08:00",
+      "datesPosted": true,
+      "dateNote": "Recommendation letters are due February 8 at 8 a.m.",
       "url": "https://chla.org/lahip",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
       "id": "camp-chla",
       "type": "program",
-      "name": "Camp CHLA, Children's Hospital LA",
+      "name": "Camp CHLA, Children’s Hospital LA",
       "summary": "Five days at the hospital meeting health care workers and learning CPR and first aid.",
       "firstStep": "Draft your answer to the one essay question (200 to 250 words) before the application opens.",
+      "smallerStep": "Put January 11 in your phone. The application is only open for five days.",
       "pros": [
         "No charge to attend",
         "Only one short essay to apply"
       ],
       "cons": [
-        "The application is open for just five days",
+        "The application is only open for five days",
         "You need your own way there and back"
       ],
       "cost": "Free",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "Five days, about 8 a.m. to 3 p.m., in June or July",
-      "whoCanApply": "Freshmen, sophomores and juniors who live in Los Angeles County and haven't attended before",
-      "limitedTo": null,
+      "whoCanApply": "Freshmen, sophomores and juniors who live in Los Angeles County and haven’t attended before",
+      "onlyFor": null,
+      "ask": null,
       "grades": [
         "9",
         "10",
         "11"
       ],
+      "schoolTypeIds": [],
       "majorIds": [
         "health"
       ],
@@ -367,11 +667,21 @@
         "volunteered",
         "watched-kids"
       ],
+      "builds": {
+        "show": "CPR and first aid training you can list"
+      },
+      "blockedBy": [
+        "works",
+        "siblings",
+        "no-ride"
+      ],
       "opensOn": "2027-01-11",
-      "deadline": "2027-01-15",
+      "closesOn": "2027-01-15",
+      "closesTime": "23:59",
+      "datesPosted": true,
       "dateNote": null,
       "url": "https://chla.org/camp-chla-health-care-career-exploration",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -380,6 +690,7 @@
       "name": "NeuroCamp, UCLA Brain Research Institute",
       "summary": "A small summer course at UCLA on how the brain works, with basic lab techniques.",
       "firstStep": "Join the high school outreach mailing list on the page so you hear when 2027 opens.",
+      "smallerStep": "Open the page and find the mailing list.",
       "pros": [
         "Free, and only about 30 students",
         "You learn real lab techniques"
@@ -389,16 +700,19 @@
         "You have to attend every day"
       ],
       "cost": "Free",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "Eight days over two weeks in June (2026 schedule)",
       "whoCanApply": "High school students who live in Los Angeles County",
-      "limitedTo": null,
+      "onlyFor": null,
+      "ask": "When does the 2027 application open?",
       "grades": [
         "9",
         "10",
         "11",
         "12"
       ],
+      "schoolTypeIds": [],
       "majorIds": [
         "health",
         "biology",
@@ -408,11 +722,21 @@
         "tutored",
         "science-project"
       ],
+      "builds": {
+        "adult": "instructors who have seen you work"
+      },
+      "blockedBy": [
+        "works",
+        "siblings",
+        "no-ride"
+      ],
       "opensOn": null,
-      "deadline": null,
-      "dateNote": "2027 dates aren't posted. The 2026 deadline was April 19.",
+      "closesOn": null,
+      "closesTime": null,
+      "datesPosted": false,
+      "dateNote": "2027 dates aren’t posted. The 2026 deadline was April 19.",
       "url": "https://bri.ucla.edu/outreach/neurocamp-grades-9-12",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -420,7 +744,8 @@
       "type": "class",
       "name": "Girls Who Code Pathways",
       "summary": "A free online program with tracks in game design, data science, AI, cybersecurity and web development.",
-      "firstStep": "Pick the track you'd want, then fill out the application.",
+      "firstStep": "Pick the track you’d want, then fill out the application.",
+      "smallerStep": "Open the page and look at the tracks.",
       "pros": [
         "Free, online and at your own pace",
         "No coding experience needed"
@@ -430,16 +755,19 @@
         "The deadline is very soon"
       ],
       "cost": "Free",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "6 to 7 weeks at your own pace, March 1 to April 16",
       "whoCanApply": "Girls and non-binary students in grades 9 to 12, ages 13 to 19 in the U.S.",
-      "limitedTo": "Girls and non-binary students",
+      "onlyFor": "Girls and non-binary students",
+      "ask": "What time does the application close on January 6?",
       "grades": [
         "9",
         "10",
         "11",
         "12"
       ],
+      "schoolTypeIds": [],
       "majorIds": [
         "computer-science"
       ],
@@ -447,11 +775,19 @@
         "built-something",
         "made-videos"
       ],
+      "builds": {
+        "show": "a project you made"
+      },
+      "blockedBy": [
+        "no-laptop"
+      ],
       "opensOn": null,
-      "deadline": "2027-01-06",
+      "closesOn": "2027-01-06",
+      "closesTime": null,
+      "datesPosted": true,
       "dateNote": "It runs year round, so there are later sessions too.",
       "url": "https://girlswhocode.com/programs/pathways",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -460,25 +796,29 @@
       "name": "Kode With Klossy summer camp",
       "summary": "A free two-week coding camp where you build a website, a chatbot or something with AI. Los Angeles is one of the cities.",
       "firstStep": "Sign up on the page to be notified when 2027 opens.",
+      "smallerStep": "Open the page and find where to sign up for 2027 news.",
       "pros": [
         "Free, with no experience needed",
         "In person in LA, or online"
       ],
       "cons": [
         "Two full weeks of your summer",
-        "Exact 2027 dates aren't posted yet"
+        "Exact 2027 dates aren’t posted yet"
       ],
       "cost": "Free",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "Two weeks in June, July or August",
       "whoCanApply": "Young women and gender-expansive people ages 13 to 18",
-      "limitedTo": "Young women and gender-expansive students",
+      "onlyFor": "Young women and gender-expansive students",
+      "ask": "When do the summer camp applications close?",
       "grades": [
         "9",
         "10",
         "11",
         "12"
       ],
+      "schoolTypeIds": [],
       "majorIds": [
         "computer-science"
       ],
@@ -486,38 +826,52 @@
         "built-something",
         "made-videos"
       ],
+      "builds": {
+        "show": "a project you made",
+        "adult": "instructors who have seen you work"
+      },
+      "blockedBy": [
+        "works",
+        "siblings"
+      ],
       "opensOn": null,
-      "deadline": null,
+      "closesOn": null,
+      "closesTime": null,
+      "datesPosted": false,
       "dateNote": "Summer 2027 applications open in February 2027.",
       "url": "https://www.kodewithklossy.com/programs",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
       "id": "cs50x",
       "type": "class",
-      "name": "CS50x, Harvard's intro to computer science",
-      "summary": "Harvard's first computer science course, free online. You go from Scratch to Python and finish with your own project.",
+      "name": "CS50x, Harvard’s intro to computer science",
+      "summary": "Harvard’s first computer science course, free online. You go from Scratch to Python and finish with your own project.",
       "firstStep": "Watch the Week 0 lecture and see if you like it.",
+      "smallerStep": "Watch the first 10 minutes of Week 0.",
       "pros": [
         "Free, and you can start today",
         "You finish with a project you made"
       ],
       "cons": [
-        "It's a real college course and gets hard",
+        "It’s a real college course and gets hard",
         "No one makes you finish"
       ],
       "cost": "Free. A verified certificate costs extra.",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "11 weeks of material plus a final project, at your own pace",
       "whoCanApply": "Anyone",
-      "limitedTo": null,
+      "onlyFor": null,
+      "ask": null,
       "grades": [
         "9",
         "10",
         "11",
         "12"
       ],
+      "schoolTypeIds": [],
       "majorIds": [
         "computer-science",
         "engineering",
@@ -529,11 +883,19 @@
         "taught-myself",
         "ran-server"
       ],
+      "builds": {
+        "show": "a finished project of your own"
+      },
+      "blockedBy": [
+        "no-laptop"
+      ],
       "opensOn": null,
-      "deadline": null,
+      "closesOn": null,
+      "closesTime": null,
+      "datesPosted": true,
       "dateNote": "No deadline. Start any time.",
       "url": "https://cs50.harvard.edu/x/",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -541,7 +903,8 @@
       "type": "program",
       "name": "COSMOS, UC summer school for math and science",
       "summary": "Four weeks living on a UC campus and studying one advanced STEM topic with faculty.",
-      "firstStep": "Ask a math or science teacher for a recommendation now, since it's due with the application.",
+      "firstStep": "Ask a math or science teacher for a recommendation now, since it’s due with the application.",
+      "smallerStep": "Write down one math or science teacher you could ask.",
       "pros": [
         "Live on a UC campus for a month",
         "Fee waivers and financial aid are available to apply for"
@@ -551,16 +914,19 @@
         "Competitive: a typical student has a 3.5 GPA or higher"
       ],
       "cost": "$5,793, plus a $48 application fee. You can apply for aid and a fee waiver.",
-      "isFree": false,
+      "costShort": "$5,793 + $48",
+      "costsMoney": true,
       "timeNeeded": "Four weeks, July 5 to 31, living on campus",
-      "whoCanApply": "California students finishing grades 8 to 12 who haven't attended before",
-      "limitedTo": null,
+      "whoCanApply": "California students finishing grades 8 to 12 who haven’t attended before",
+      "onlyFor": null,
+      "ask": "Do I qualify for the fee waiver and financial aid?",
       "grades": [
         "9",
         "10",
         "11",
         "12"
       ],
+      "schoolTypeIds": [],
       "majorIds": [
         "health",
         "computer-science",
@@ -574,11 +940,21 @@
         "science-project",
         "fixed-device"
       ],
+      "builds": {
+        "adult": "faculty who have seen you work"
+      },
+      "blockedBy": [
+        "works",
+        "siblings",
+        "no-adult"
+      ],
       "opensOn": "2027-01-06",
-      "deadline": "2027-02-05",
-      "dateNote": "Financial aid forms must be postmarked by February 6.",
+      "closesOn": "2027-02-05",
+      "closesTime": "17:00",
+      "datesPosted": true,
+      "dateNote": "Submit by 5 p.m. to be safe. Financial aid forms must be postmarked by February 6.",
       "url": "https://cosmos-ucop.ucdavis.edu/app/main/page/dates-deadlines",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -587,6 +963,7 @@
       "name": "USC Bovard Scholars",
       "summary": "Three weeks at USC, then your own admissions coach through senior year.",
       "firstStep": "Email your counselor today. They have to submit an evaluation form by the same deadline.",
+      "smallerStep": "Find your counselor’s email address.",
       "pros": [
         "No cost to you or your family",
         "An admissions coach through your applications"
@@ -596,20 +973,33 @@
         "The deadline is close and your counselor has to help"
       ],
       "cost": "Free",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "Three weeks, July 12 to 31, plus coaching during senior year",
-      "whoCanApply": "Juniors with financial need, a 4.0 weighted GPA, and Algebra II or higher",
-      "limitedTo": null,
+      "whoCanApply": "Juniors with financial need, a 4.0 weighted GPA, and Algebra II or higher. You also need to have taken AP or IB classes if your school offers them.",
+      "onlyFor": null,
+      "ask": "Does my family’s income count as financial need?",
       "grades": [
         "11"
       ],
+      "schoolTypeIds": [],
       "majorIds": [],
       "experienceIds": [],
+      "builds": {
+        "adult": "your own admissions coach"
+      },
+      "blockedBy": [
+        "works",
+        "siblings",
+        "no-adult"
+      ],
       "opensOn": null,
-      "deadline": "2027-01-15",
-      "dateNote": "Closes at 5 p.m. Pacific.",
+      "closesOn": "2027-01-15",
+      "closesTime": "17:00",
+      "datesPosted": true,
+      "dateNote": "Your counselor’s form is due by the same time.",
       "url": "https://bovardscholars.usc.edu/our-program/how-to-apply/",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -618,6 +1008,7 @@
       "name": "UCLA Bruin Ascent Summer Experience (BASE)",
       "summary": "Take one online UCLA course for free and earn college credit, with a UCLA student as your mentor.",
       "firstStep": "Check the income limit on the page with your family.",
+      "smallerStep": "Open the page and look at the income table.",
       "pros": [
         "Free UCLA course with college credit",
         "A UCLA student mentors you"
@@ -627,57 +1018,79 @@
         "Needs a 3.5 unweighted GPA"
       ],
       "cost": "Free",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "Six weeks in summer, online",
-      "whoCanApply": "California 10th and 11th graders with a 3.5 unweighted GPA and family income under the page's limit",
-      "limitedTo": null,
+      "whoCanApply": "California 10th and 11th graders with a 3.5 unweighted GPA and family income under the page’s limit",
+      "onlyFor": null,
+      "ask": "When is the 2027 deadline?",
       "grades": [
         "10",
         "11"
       ],
+      "schoolTypeIds": [],
       "majorIds": [],
       "experienceIds": [],
+      "builds": {
+        "show": "a UCLA class on your record",
+        "adult": "a UCLA student mentor"
+      },
+      "blockedBy": [
+        "no-laptop"
+      ],
       "opensOn": "2027-02-17",
-      "deadline": null,
-      "dateNote": "The 2027 deadline isn't posted yet.",
+      "closesOn": null,
+      "closesTime": null,
+      "datesPosted": false,
+      "dateNote": "The 2027 deadline isn’t posted yet.",
       "url": "https://summer.ucla.edu/summer-programs/bruin-ascent-summer-experience-base",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
       "id": "wlac-concurrent",
       "type": "class",
       "name": "Free college classes at West LA College",
-      "summary": "Take real college classes, online or on campus, while you're still in high school.",
+      "summary": "Take real college classes, online or on campus, while you’re still in high school.",
       "firstStep": "Ask your counselor to sign the K-12 form. You, a parent and your counselor all sign it.",
+      "smallerStep": "Look at the class schedule and find one class that sounds good.",
       "pros": [
         "Free tuition for up to 11 units a term",
         "You earn college credit"
       ],
       "cons": [
         "You buy your own textbooks",
-        "Go over 11 units and you're charged for all of them"
+        "Go over 11 units and you’re charged for all of them"
       ],
       "cost": "Free tuition up to 11 units. You pay for textbooks and materials.",
-      "isFree": false,
+      "costShort": "Free tuition",
+      "costsMoney": false,
       "timeNeeded": "One college class each term, plus homework",
       "whoCanApply": "High school students in a public school district. Other LA community colleges have their own rules.",
-      "limitedTo": null,
+      "onlyFor": null,
+      "ask": "Does my school’s district count for free tuition?",
       "grades": [
         "9",
         "10",
         "11",
         "12"
       ],
+      "schoolTypeIds": [],
       "majorIds": [],
       "experienceIds": [
         "hard-class"
       ],
+      "builds": {
+        "show": "a college class on your record"
+      },
+      "blockedBy": [],
       "opensOn": null,
-      "deadline": null,
+      "closesOn": null,
+      "closesTime": null,
+      "datesPosted": true,
       "dateNote": "Opens each term. Check the class schedule.",
       "url": "https://wlac.edu/Admissions/Dual-Enrollment/Concurrent-Enrollment-How-To",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -686,29 +1099,37 @@
       "name": "QuestBridge College Prep Scholars",
       "summary": "Helps juniors from low-income families get ready to apply for full four-year scholarships at top colleges.",
       "firstStep": "Sign up on the page to be told when you can apply.",
+      "smallerStep": "Open the page and sign up for the reminder.",
       "pros": [
         "A head start on full-ride scholarships",
         "Access to college conferences and summer scholarships"
       ],
       "cons": [
-        "Looks for mostly A's in the hardest classes you can take",
-        "Being picked doesn't guarantee a scholarship"
+        "Looks for mostly A’s in the hardest classes you can take",
+        "Being picked doesn’t guarantee a scholarship"
       ],
       "cost": "Free",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "One application in the spring",
-      "whoCanApply": "Juniors with mostly A's, from a household earning under about $65,000 for a family of four",
-      "limitedTo": null,
+      "whoCanApply": "Juniors with mostly A’s, from a household earning under about $65,000 for a family of four",
+      "onlyFor": null,
+      "ask": "When does the 2027 application open and close?",
       "grades": [
         "11"
       ],
+      "schoolTypeIds": [],
       "majorIds": [],
       "experienceIds": [],
+      "builds": {},
+      "blockedBy": [],
       "opensOn": null,
-      "deadline": null,
-      "dateNote": "The 2027 deadline isn't posted. In 2026 it was March 24.",
+      "closesOn": null,
+      "closesTime": null,
+      "datesPosted": false,
+      "dateNote": "The 2027 deadline isn’t posted. In 2026 it was March 24.",
       "url": "https://www.questbridge.org/apply-to-college/programs/college-prep-scholars-program",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -716,7 +1137,8 @@
       "type": "scholarship",
       "name": "Edison Scholars",
       "summary": "$50,000 for college, given to 30 seniors going into STEM.",
-      "firstStep": "Check who sends your home's electric bill. You have to live in Southern California Edison's area.",
+      "firstStep": "Check who sends your home’s electric bill. You have to live in Southern California Edison’s area.",
+      "smallerStep": "Look at your home’s electric bill. Does it say Southern California Edison?",
       "pros": [
         "$50,000 paid over four years",
         "Winners can apply for a paid internship later"
@@ -726,12 +1148,19 @@
         "Many City of LA homes use a different power company, so check first"
       ],
       "cost": "Free to apply",
-      "isFree": true,
-      "timeNeeded": "One application, plus a short video if you're a finalist",
-      "whoCanApply": "Seniors with a 3.0 GPA and financial need who live in Southern California Edison's area and will study an eligible STEM major",
-      "limitedTo": null,
+      "costShort": "Free",
+      "costsMoney": false,
+      "timeNeeded": "One application, plus a short video if you’re a finalist",
+      "whoCanApply": "Seniors with a 3.0 GPA and financial need who live in Southern California Edison’s area and will study an eligible STEM major",
+      "onlyFor": null,
+      "ask": "What time does it close on January 21, and is my address in your area?",
       "grades": [
         "12"
+      ],
+      "schoolTypeIds": [
+        "uc",
+        "csu",
+        "private"
       ],
       "majorIds": [
         "computer-science",
@@ -745,19 +1174,24 @@
         "fixed-house",
         "worked-on-cars"
       ],
+      "builds": {},
+      "blockedBy": [],
       "opensOn": null,
-      "deadline": "2027-01-21",
+      "closesOn": "2027-01-21",
+      "closesTime": null,
+      "datesPosted": true,
       "dateNote": null,
       "url": "https://www.edison.com/community/edison-scholars",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
       "id": "cal-grant",
       "type": "scholarship",
       "name": "Cal Grant",
-      "summary": "College money from California that you don't pay back. You apply with the FAFSA or the CA Dream Act Application.",
+      "summary": "College money from California that you don’t pay back. You apply with the FAFSA or the CA Dream Act Application.",
       "firstStep": "Ask your counselor if your school already sent your GPA to the state.",
+      "smallerStep": "Ask at home who keeps the tax papers.",
       "pros": [
         "You never pay it back",
         "One form also covers other financial aid"
@@ -767,20 +1201,27 @@
         "Your GPA has to reach the state too"
       ],
       "cost": "Free to apply",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "One form, plus a check that your GPA was sent",
       "whoCanApply": "California students going to an eligible college who meet the income and GPA rules",
-      "limitedTo": null,
+      "onlyFor": null,
+      "ask": "What time does it close on March 2?",
       "grades": [
         "12"
       ],
+      "schoolTypeIds": [],
       "majorIds": [],
       "experienceIds": [],
+      "builds": {},
+      "blockedBy": [],
       "opensOn": null,
-      "deadline": "2027-03-02",
-      "dateNote": "September 2 if you're going to a community college.",
+      "closesOn": "2027-03-02",
+      "closesTime": null,
+      "datesPosted": true,
+      "dateNote": "September 2 if you’re going to a community college.",
       "url": "https://www.csac.ca.gov/cal-grants",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -789,6 +1230,7 @@
       "name": "Coca-Cola Scholars",
       "summary": "A national scholarship for seniors. The first application needs no essays, transcript or recommendations.",
       "firstStep": "Juniors: put August 3 in your calendar and keep a list of what you do until then.",
+      "smallerStep": "Put August 3 in your phone.",
       "pros": [
         "The first step has no essays",
         "150 students win each year"
@@ -798,13 +1240,16 @@
         "Later rounds need essays and a recommendation"
       ],
       "cost": "Free to apply",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "One short application, then more if you move on",
       "whoCanApply": "Seniors with a 3.0 GPA who meet the citizenship rules on the page. Juniors apply next fall.",
-      "limitedTo": null,
+      "onlyFor": null,
+      "ask": null,
       "grades": [
         "11"
       ],
+      "schoolTypeIds": [],
       "majorIds": [],
       "experienceIds": [
         "volunteered",
@@ -815,11 +1260,15 @@
         "gave-food",
         "taught-kids"
       ],
+      "builds": {},
+      "blockedBy": [],
       "opensOn": "2027-08-03",
-      "deadline": "2027-09-30",
-      "dateNote": "These dates are for current juniors. This year's is closed.",
+      "closesOn": "2027-09-30",
+      "closesTime": "14:00",
+      "datesPosted": true,
+      "dateNote": "These dates are for current juniors. It closes at 5 p.m. Eastern, which is 2 p.m. here.",
       "url": "https://www.coca-colascholarsfoundation.org/apply/",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -827,7 +1276,8 @@
       "type": "money",
       "name": "Help paying for AP exams",
       "summary": "AP exams cost $99 each. In California, students who qualify as low-income pay $53, and some districts cover more.",
-      "firstStep": "Ask your AP coordinator or counselor: \"Does our district pay for AP exams, and do I qualify?\"",
+      "firstStep": "Ask your AP coordinator or counselor: “Does our district pay for AP exams, and do I qualify?”",
+      "smallerStep": "Find out who your school’s AP coordinator is.",
       "pros": [
         "Saves at least $46 on every exam",
         "Some districts pay the whole cost"
@@ -837,23 +1287,30 @@
         "If you skip the exam, you can still owe $40"
       ],
       "cost": "$53 an exam if you qualify, and sometimes less",
-      "isFree": false,
+      "costShort": "$53 or less an exam",
+      "costsMoney": true,
       "timeNeeded": "One conversation",
       "whoCanApply": "Students who meet the income rules",
-      "limitedTo": null,
+      "onlyFor": null,
+      "ask": "Does our district pay for AP exams, and do I qualify?",
       "grades": [
         "9",
         "10",
         "11",
         "12"
       ],
+      "schoolTypeIds": [],
       "majorIds": [],
       "experienceIds": [],
+      "builds": {},
+      "blockedBy": [],
       "opensOn": null,
-      "deadline": null,
+      "closesOn": null,
+      "closesTime": null,
+      "datesPosted": true,
       "dateNote": "Ask early. Your school sets its own payment date.",
       "url": "https://apcentral.collegeboard.org/exam-administration-ordering-scores/ordering-fees/exam-fees/state-assistance/california",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -862,6 +1319,7 @@
       "name": "SAT fee waiver",
       "summary": "Take the SAT for free if your family meets the income rules.",
       "firstStep": "Ask your counselor for a fee waiver code, or request one on the page.",
+      "smallerStep": "Read the income rules on the page.",
       "pros": [
         "The SAT is free, with other benefits too",
         "You can ask for it yourself"
@@ -871,23 +1329,32 @@
         "Ask 1 to 2 weeks before you need to register"
       ],
       "cost": "Free if you qualify",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "A short form",
       "whoCanApply": "U.S. students who meet the income rules",
-      "limitedTo": null,
+      "onlyFor": null,
+      "ask": "Do I qualify for a fee waiver?",
       "grades": [
         "9",
         "10",
         "11",
         "12"
       ],
+      "schoolTypeIds": [
+        "private"
+      ],
       "majorIds": [],
       "experienceIds": [],
+      "builds": {},
+      "blockedBy": [],
       "opensOn": null,
-      "deadline": null,
+      "closesOn": null,
+      "closesTime": null,
+      "datesPosted": true,
       "dateNote": "Ask at least 1 to 2 weeks before the SAT sign-up deadline.",
       "url": "https://satsuite.collegeboard.org/sat/registration/fee-waivers",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -895,43 +1362,52 @@
       "type": "money",
       "name": "Free Metro rides with GoPass",
       "summary": "Ride LA Metro buses and trains for free, any day. It makes a lot of the other programs here easier to get to.",
-      "firstStep": "Ask your school's front office for a GoPass card.",
+      "firstStep": "Ask your school’s front office for a GoPass card.",
+      "smallerStep": "Ask one friend if your school gives out GoPass cards.",
       "pros": [
         "Free rides anywhere, any time",
         "Works on many other bus systems too"
       ],
       "cons": [
         "Your school has to be part of it",
-        "Doesn't work on Metrolink"
+        "Doesn’t work on Metrolink"
       ],
       "cost": "Free",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "A few minutes to pick up and activate",
       "whoCanApply": "Students at K-12 schools that take part",
-      "limitedTo": null,
+      "onlyFor": null,
+      "ask": "Does our school take part in GoPass?",
       "grades": [
         "9",
         "10",
         "11",
         "12"
       ],
+      "schoolTypeIds": [],
       "majorIds": [],
       "experienceIds": [],
+      "builds": {},
+      "blockedBy": [],
       "opensOn": null,
-      "deadline": null,
+      "closesOn": null,
+      "closesTime": null,
+      "datesPosted": true,
       "dateNote": "The 2026-27 pass works through September 30, 2027.",
       "url": "https://www.metro.net/riding/fares/gopass/",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
       "id": "self-study-ap",
       "type": "self-study",
       "name": "Study for an AP exam on your own",
-      "summary": "You don't always need the class to take the exam. If your school doesn't offer it, you find a nearby school that will let you test.",
+      "summary": "You don’t always need the class to take the exam. If your school doesn’t offer it, you find a nearby school that will let you test.",
       "firstStep": "Ask your counselor if your school can order the exam. If not, use the AP Course Ledger to find one that can.",
+      "smallerStep": "Pick the one subject you’d study anyway.",
       "pros": [
-        "Try a subject your school doesn't offer",
+        "Try a subject your school doesn’t offer",
         "Could earn college credit, depending on the college"
       ],
       "cons": [
@@ -939,27 +1415,36 @@
         "Finding a school that will test you can take a lot of calls"
       ],
       "cost": "$99 an exam, or $53 in California if you qualify. Schools can charge more.",
-      "isFree": false,
+      "costShort": "$99, or $53 if you qualify",
+      "costsMoney": true,
       "timeNeeded": "Months of steady studying. Exams are May 3 to 14, 2027.",
       "whoCanApply": "Any student, if a school agrees to give you the exam",
-      "limitedTo": null,
+      "onlyFor": null,
+      "ask": "What’s your last day to add me to the AP order?",
       "grades": [
         "9",
         "10",
         "11",
         "12"
       ],
+      "schoolTypeIds": [],
       "majorIds": [],
       "experienceIds": [
         "tutored",
         "taught-myself",
         "hard-class"
       ],
+      "builds": {
+        "show": "an AP score"
+      },
+      "blockedBy": [],
       "opensOn": null,
-      "deadline": "2027-03-12",
+      "closesOn": "2027-03-12",
+      "closesTime": null,
+      "datesPosted": true,
       "dateNote": "Last day a school can add you. Many schools stop earlier, so ask now.",
       "url": "https://apstudents.collegeboard.org/help-center/ap-exam-i-want-take-isnt-offered-my-school-what-should-i-do",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     },
     {
@@ -968,6 +1453,7 @@
       "name": "Free SAT tutoring on Schoolhouse",
       "summary": "Live small-group SAT prep on Zoom, led by students who scored 700 or higher.",
       "firstStep": "Pick math or reading and writing, then join one session to try it.",
+      "smallerStep": "Open the site and look at this week’s sessions.",
       "pros": [
         "Free and live, not just videos",
         "Sessions every day at different times"
@@ -977,23 +1463,34 @@
         "The bootcamp takes four weeks"
       ],
       "cost": "Free",
-      "isFree": true,
+      "costShort": "Free",
+      "costsMoney": false,
       "timeNeeded": "Four-week bootcamps, or single sessions",
       "whoCanApply": "Anyone who signs up",
-      "limitedTo": null,
+      "onlyFor": null,
+      "ask": null,
       "grades": [
         "9",
         "10",
         "11",
         "12"
       ],
+      "schoolTypeIds": [
+        "private"
+      ],
       "majorIds": [],
       "experienceIds": [],
+      "builds": {},
+      "blockedBy": [
+        "no-laptop"
+      ],
       "opensOn": null,
-      "deadline": null,
+      "closesOn": null,
+      "closesTime": null,
+      "datesPosted": true,
       "dateNote": "Sessions are offered every day.",
       "url": "https://schoolhouse.world/",
-      "insiderTip": null,
+      "confirmed": true,
       "lastChecked": "2026-12-27"
     }
   ]

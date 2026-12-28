@@ -11,8 +11,12 @@ const content: Content = JSON.parse(
 const choices: SavedChoices = {
   majorId: "health",
   grade: "11",
+  schoolTypeIds: ["uc", "community"],
   experienceIds: ["cared-for-family", "translated"],
+  yearIds: ["translated"],
+  blockerIds: ["no-ride"],
   plan: [
+    { id: "wlac-concurrent", status: "todo", checkedOn: TODAY },
     { id: "la-hip", status: "doing", checkedOn: TODAY },
     { id: "cs50x", status: "done", checkedOn: TODAY },
   ],
@@ -27,12 +31,13 @@ test("even with everything picked, the link holds only choice IDs", () => {
   const all = {
     ...choices,
     experienceIds: content.experiences.map(({ id }) => id),
-    plan: content.resources.map(({ id }) => ({ id, status: "doing" as const, checkedOn: TODAY })),
+    yearIds: content.experiences.map(({ id }) => id),
+    plan: content.moves.map(({ id }) => ({ id, status: "doing" as const, checkedOn: TODAY })),
   };
   const code = makeProgressCode(all);
   assert.match(code, /^[a-z0-9.=&-]+$/);
   assert.ok(!code.includes(TODAY));
-  assert.ok(code.length < 1500, `${code.length} characters`);
+  assert.ok(code.length < 2000, `${code.length} characters`);
 });
 
 test("damaged or cut-off links are refused", () => {

@@ -1,26 +1,25 @@
-import type { Content, Grade, PlanItem } from "./types.ts";
+import type { Content, Grade, PlanItem, PlanStatus, Student } from "./types.ts";
 
-export type SavedChoices = {
-  majorId: string;
-  grade: Grade;
-  experienceIds: string[];
-  plan: PlanItem[];
-  rejectedIds: string[];
-};
+export type SavedChoices = Student & { plan: PlanItem[]; rejectedIds: string[] };
 
 const GRADES: Grade[] = ["9", "10", "11", "12"];
 
 /** The part of the link after the #. Choice IDs only: no names, dates or typed text. */
 export function makeProgressCode(choices: SavedChoices): string {
-  const planIds = (status: PlanItem["status"]) =>
+  const planIds = (status: PlanStatus) =>
     choices.plan.filter((item) => item.status === status).map(({ id }) => id);
+  const list = (key: string, ids: string[]) => `${key}=${ids.join(".")}`;
   return [
     `major=${choices.majorId}`,
     `grade=${choices.grade}`,
-    `did=${choices.experienceIds.join(".")}`,
-    `plan=${planIds("doing").join(".")}`,
-    `done=${planIds("done").join(".")}`,
-    `no=${choices.rejectedIds.join(".")}`,
+    list("school", choices.schoolTypeIds),
+    list("did", choices.experienceIds),
+    list("year", choices.yearIds),
+    list("cant", choices.blockerIds),
+    list("todo", planIds("todo")),
+    list("doing", planIds("doing")),
+    list("done", planIds("done")),
+    list("no", choices.rejectedIds),
     // Last on purpose: if it is missing, the link was cut off.
     "end=1",
   ].join("&");
@@ -45,18 +44,20 @@ export function readProgressCode(
     const ids = new Set((parts.get(key) ?? "").split("."));
     return list.map(({ id }) => id).filter((id) => ids.has(id));
   };
-  const done = known("done", content.resources);
-  const doing = known("plan", content.resources).filter((id) => !done.includes(id));
-  const planned = [...doing, ...done];
+  const experienceIds = known("did", content.experiences);
+  // A move can only be in one place, so later lists win.
+  const status = new Map<string, PlanStatus>();
+  for (const key of ["todo", "doing", "done"] as const) {
+    for (const id of known(key, content.moves)) status.set(id, key);
+  }
   return {
     majorId: major.id,
     grade,
-    experienceIds: known("did", content.experiences),
-    plan: planned.map((id) => ({
-      id,
-      status: done.includes(id) ? "done" : "doing",
-      checkedOn: today,
-    })),
-    rejectedIds: known("no", content.resources).filter((id) => !planned.includes(id)),
+    schoolTypeIds: known("school", content.schoolTypes),
+    experienceIds,
+    yearIds: known("year", content.experiences).filter((id) => experienceIds.includes(id)),
+    blockerIds: known("cant", content.blockers),
+    plan: [...status].map(([id, value]) => ({ id, status: value, checkedOn: today })),
+    rejectedIds: known("no", content.moves).filter((id) => !status.has(id)),
   };
 }

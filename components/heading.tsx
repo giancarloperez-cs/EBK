@@ -15,7 +15,7 @@ export function Heading({ children }: { children: React.ReactNode }) {
     <h1
       ref={heading}
       tabIndex={-1}
-      className="text-3xl font-semibold tracking-tight text-balance outline-none"
+      className="text-4xl leading-[1.05] font-bold tracking-tight md:text-5xl text-balance outline-none"
     >
       {children}
     </h1>

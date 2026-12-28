@@ -3,29 +3,29 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Heading } from "@/components/heading";
-import { FitBadge, TYPE_LABELS } from "@/components/resource-bits";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { content } from "@/lib/content";
-import { formatDate, getToday } from "@/lib/dates";
-import { getFit } from "@/lib/fit";
-import { addToPlan, answerCheckIn } from "@/lib/plan";
+import { addToPlan, removeFromPlan, setStatus } from "@/lib/plan";
 import { updateProgress, useProgress } from "@/lib/progress";
+import { getReason } from "@/lib/recommend";
 import { toStudent } from "@/lib/student";
-import type { Resource } from "@/lib/types";
+import { dateLine, dayOf, formatDate, getNow, isClosed } from "@/lib/time";
+import type { Move } from "@/lib/types";
 
-export function ResourcePage({ resource }: { resource: Resource }) {
+export function MovePage({ move }: { move: Move }) {
   const progress = useProgress();
   const router = useRouter();
   if (!progress) return null;
 
   const { plan, rejectedIds } = progress;
-  const { id } = resource;
-  const today = getToday();
+  const { id } = move;
+  const now = getNow();
+  const today = dayOf(now);
   const student = toStudent(progress);
-  const fit = student && getFit(resource, student, content);
+  const reason = student && getReason(move, student, content);
   const status = plan.find((item) => item.id === id)?.status;
   const rejected = rejectedIds.includes(id);
-  const expired = resource.deadline !== null && resource.deadline < today;
+  const closed = isClosed(move, now);
 
   const save = (changes: Parameters<typeof updateProgress>[0]) => () => {
     updateProgress(changes);
@@ -39,81 +39,53 @@ export function ResourcePage({ resource }: { resource: Resource }) {
         href="/"
         className={`${buttonVariants({ variant: "ghost" })} -ml-3 h-11 self-start px-3 text-base`}
       >
-        ← Dashboard
+        ← Home
       </Link>
 
       <article className="grid flex-1 content-start gap-7 pt-4 pb-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
         <div className="flex min-w-0 flex-col gap-7">
           <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-3">
-              <span className="text-sm text-muted-foreground">{TYPE_LABELS[resource.type]}</span>
-              {fit && <FitBadge level={fit.level} />}
-            </div>
-            <Heading>{resource.name}</Heading>
-            <p className="text-lg">{resource.summary}</p>
+            <Heading>{move.name}</Heading>
+            <p className="text-lg">{move.summary}</p>
           </div>
 
-          {fit && fit.reasons.length + fit.checks.length > 0 && (
+          {reason && (
             <section aria-labelledby="fit-title" className="flex flex-col gap-2">
-              <h2 id="fit-title" className="text-lg font-semibold">
-                Does this fit you?
+              <h2 id="fit-title" className="text-2xl font-bold">
+                Why this one
               </h2>
-              <ul className="flex flex-col gap-1">
-                {fit.reasons.map((reason) => (
-                  <li key={reason}>✓ {reason}</li>
-                ))}
-                {fit.checks.map((check) => (
-                  <li key={check}>
-                    <strong className="font-semibold">Check first:</strong> {check}
-                  </li>
-                ))}
-              </ul>
+              <p>{reason}</p>
             </section>
           )}
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <ProsCons title="Pros" items={resource.pros} mark="+" />
-            <ProsCons title="Cons" items={resource.cons} mark="–" />
+            <ProsCons title="Pros" items={move.pros} mark="+" />
+            <ProsCons title="Cons" items={move.cons} mark="–" />
           </div>
 
           <section
             aria-labelledby="first-step-title"
-            className="flex flex-col gap-1 rounded-xl bg-accent p-4 text-accent-foreground"
+            className="flex flex-col gap-1 border-t-2 border-foreground pt-3"
           >
-            <h2 id="first-step-title" className="font-semibold">
-              Start here
+            <h2 id="first-step-title" className="text-2xl font-bold">
+              First step
             </h2>
-            <p className="text-lg">{resource.firstStep}</p>
+            <p className="text-lg">{move.firstStep}</p>
           </section>
-
-          {resource.insiderTip && (
-            <section aria-labelledby="tip-title" className="flex flex-col gap-1">
-              <h2 id="tip-title" className="text-lg font-semibold">
-                Insider tip
-              </h2>
-              <p>{resource.insiderTip}</p>
-            </section>
-          )}
         </div>
 
         <div className="flex min-w-0 flex-col gap-7">
           <dl className="divide-y border-y">
-            <Fact label="Cost">{resource.cost}</Fact>
-            <Fact label="Time">{resource.timeNeeded}</Fact>
-            <Fact label="Who can apply">{resource.whoCanApply}</Fact>
-            {resource.opensOn && <Fact label="Opens">{formatDate(resource.opensOn)}</Fact>}
-            {resource.deadline && (
-              <Fact label="Deadline">
-                {formatDate(resource.deadline)}
-                {expired && " (passed)"}
-              </Fact>
-            )}
-            {resource.dateNote && <Fact label="Dates to know">{resource.dateNote}</Fact>}
-            <Fact label="Last checked">{formatDate(resource.lastChecked)}</Fact>
+            <Fact label="Cost">{move.cost}</Fact>
+            <Fact label="Time">{move.timeNeeded}</Fact>
+            <Fact label="Who can apply">{move.whoCanApply}</Fact>
+            <Fact label="Dates">{dateLine(move, now)}</Fact>
+            {move.dateNote && <Fact label="Dates to know">{move.dateNote}</Fact>}
+            <Fact label="Last checked">{formatDate(move.lastChecked)}</Fact>
           </dl>
 
           <a
-            href={resource.url}
+            href={move.url}
             target="_blank"
             rel="noopener noreferrer"
             className={`${buttonVariants({ variant: "outline" })} h-12 text-base`}
@@ -136,22 +108,22 @@ export function ResourcePage({ resource }: { resource: Resource }) {
               </BigButton>
             )}
             <BigButton
-              disabled={expired}
+              disabled={closed}
               onClick={save({ plan: addToPlan(plan, id, today), rejectedIds: notRejected })}
             >
-              I want to do this
+              I’ll do this
             </BigButton>
           </>
         )}
-        {status === "doing" && (
+        {(status === "todo" || status === "doing") && (
           <>
             <BigButton
               variant="outline"
-              onClick={save({ plan: answerCheckIn(plan, id, "dropped", today) })}
+              onClick={save({ plan: removeFromPlan(plan, id) })}
             >
               Take off my plan
             </BigButton>
-            <BigButton onClick={save({ plan: answerCheckIn(plan, id, "done", today) })}>
+            <BigButton onClick={save({ plan: setStatus(plan, id, "done", today) })}>
               I finished this
             </BigButton>
           </>
@@ -160,7 +132,7 @@ export function ResourcePage({ resource }: { resource: Resource }) {
           <BigButton
             variant="outline"
             className="col-span-2 h-12 text-base lg:px-8"
-            onClick={save({ plan: answerCheckIn(plan, id, "still", today) })}
+            onClick={save({ plan: setStatus(plan, id, "doing", today) })}
           >
             Not finished? Put it back on my plan
           </BigButton>
@@ -176,12 +148,12 @@ function BigButton(props: React.ComponentProps<typeof Button>) {
 
 function ProsCons({ title, items, mark }: { title: string; items: string[]; mark: string }) {
   return (
-    <section className="rounded-xl border p-4">
+    <section className="border-t pt-3">
       <h2 className="mb-2 font-semibold">{title}</h2>
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
           <li key={item} className="flex gap-2">
-            <span aria-hidden className="font-semibold text-primary">
+            <span aria-hidden className="font-semibold">
               {mark}
             </span>
             {item}

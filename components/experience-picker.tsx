@@ -21,7 +21,7 @@ export function ExperiencePicker({ selectedIds, onToggle }: ExperiencePickerProp
           aria-label="Search experiences"
           placeholder="Search, like “siblings” or “games”"
           autoComplete="off"
-          className="h-12 w-full rounded-lg md:max-w-md border border-muted-foreground bg-background px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="h-12 w-full rounded-lg md:max-w-md border border-input bg-background px-4 text-base"
         />
       </div>
       <p role="status" className={found.length > 0 ? "sr-only" : "text-muted-foreground"}>

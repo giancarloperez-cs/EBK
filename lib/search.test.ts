@@ -3,9 +3,9 @@ import { test } from "node:test";
 import { groupExperiences, searchExperiences } from "./search.ts";
 
 const list = [
-  { id: "kids", label: "Watched younger siblings", group: "Home", searchWords: "babysit brother" },
-  { id: "game", label: "Played on a gaming team", group: "Teams", searchWords: "esports" },
-  { id: "cook", label: "Cooked for my family", group: "Home", searchWords: "food" },
+  { id: "kids", label: "Watched younger siblings", group: "Home", searchWords: "babysit brother", areas: [], adult: null },
+  { id: "game", label: "Played on a gaming team", group: "Teams", searchWords: "esports", areas: [], adult: null },
+  { id: "cook", label: "Cooked for my family", group: "Home", searchWords: "food", areas: [], adult: null },
 ];
 const find = (query: string) => searchExperiences(list, query).map(({ id }) => id);
 

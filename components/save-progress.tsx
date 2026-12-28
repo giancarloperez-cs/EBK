@@ -21,8 +21,8 @@ export function SaveProgress({ choices }: { choices: SavedChoices }) {
   };
 
   return (
-    <section aria-labelledby="save-title" className="flex flex-col gap-3 rounded-xl border p-4">
-      <h2 id="save-title" className="text-lg font-semibold">
+    <section aria-labelledby="save-title" className="flex max-w-xl flex-col items-start gap-3">
+      <h2 id="save-title" className="text-2xl font-bold">
         Save my progress
       </h2>
       <p className="text-muted-foreground">
@@ -35,7 +35,7 @@ export function SaveProgress({ choices }: { choices: SavedChoices }) {
             value={link}
             aria-label="Your progress link"
             onFocus={(event) => event.target.select()}
-            className="h-11 w-full rounded-lg border bg-muted px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-11 w-full rounded-lg border bg-muted px-3 text-base"
           />
           <Button className="h-11 text-base" onClick={copy}>
             {copiedLink === link ? "Copied ✓" : "Copy link"}
