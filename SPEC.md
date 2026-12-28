@@ -80,5 +80,10 @@ localStorage, plus a progress link with choice IDs only, stored after the
 
 ## Later
 
-Accounts, reminders, typed or resume input, and AI suggestions based on
-the student's profile.
+- Fast onboarding: students type bullet points or add a resume, AI pulls
+  out their experiences, and they confirm the list before it's saved
+- A much longer list of experiences to tap, so nobody gets stuck thinking
+- AI suggestions based on the student's whole profile
+- A scheduled job that rechecks official pages and only sends me what is
+  new or looks wrong
+- Accounts and reminders
